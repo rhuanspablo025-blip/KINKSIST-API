@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: kinksist-api
+    env: node
+    region: ohio
+    plan: free
+    buildCommand: npm install && npm run prisma:generate && npm run build && npm run prisma:migrate
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kinksist-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ALLOWED_ORIGINS
+        value: https://kinksist.vercel.app
+      - key: API_VERSION
+        value: v1
+      - key: RATE_LIMIT_MAX
+        value: 100
+      - key: RATE_LIMIT_WINDOW
+        value: 60000
+
+databases:
+  - name: kinksist-db
+    databaseName: kinksist
+    user: kinksist_user
+    region: ohio
+    plan: free
