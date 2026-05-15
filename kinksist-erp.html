@@ -8,324 +8,157 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:       #0d0f12;
-  --bg2:      #13161b;
-  --bg3:      #1a1d24;
-  --border:   #252830;
-  --border2:  #2e3240;
-  --text:     #e8eaf0;
-  --muted:    #7a7f8e;
-  --accent:   #d4f240;
-  --accent2:  #a8c220;
-  --danger:   #ff5252;
-  --warn:     #ffaa00;
-  --success:  #2ecc8a;
-  --info:     #5599ff;
-  --font-head: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --radius: 10px;
-  --sidebar: 220px;
-  --transition: .18s ease;
+  --bg:#0d0f12; --bg2:#13161b; --bg3:#1a1d24;
+  --border:#252830; --border2:#2e3240;
+  --text:#e8eaf0; --muted:#7a7f8e;
+  --accent:#d4f240; --accent2:#a8c220;
+  --danger:#ff5252; --warn:#ffaa00; --success:#2ecc8a; --info:#5599ff;
+  --font-head:'Syne',sans-serif; --font-body:'DM Sans',sans-serif;
+  --radius:10px; --sidebar:220px; --transition:.18s ease;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.6;
-  overflow: hidden;
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;overflow:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
 
-/* ── SCROLLBAR ──────────────── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+/* LOGIN */
+#login-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:100}
+.login-box{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:48px 40px;width:380px}
+.login-logo{font-family:var(--font-head);font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:6px}
+.login-logo span{color:var(--accent)}
+.login-sub{color:var(--muted);font-size:13px;margin-bottom:36px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
+.field input,.field select{width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;transition:border var(--transition)}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border:none;border-radius:var(--radius);font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;transition:all var(--transition)}
+.btn-primary{background:var(--accent);color:#0d0f12;width:100%}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-sm{padding:7px 14px;font-size:13px;width:auto}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg3)}
+.btn-danger{background:rgba(255,82,82,.15);color:var(--danger);border:1px solid rgba(255,82,82,.25)}
+.btn-danger:hover{background:rgba(255,82,82,.25)}
+.btn-success{background:rgba(46,204,138,.15);color:var(--success);border:1px solid rgba(46,204,138,.25)}
+.btn-success:hover{background:rgba(46,204,138,.25)}
+.login-err{color:var(--danger);font-size:13px;margin-top:12px;display:none}
 
-/* ── LOGIN ──────────────────── */
-#login-screen {
-  position: fixed; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--bg);
-  z-index: 100;
-}
-.login-box {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 48px 40px;
-  width: 380px;
-}
-.login-logo {
-  font-family: var(--font-head);
-  font-size: 28px; font-weight: 800;
-  letter-spacing: -1px;
-  margin-bottom: 6px;
-}
-.login-logo span { color: var(--accent); }
-.login-sub { color: var(--muted); font-size: 13px; margin-bottom: 36px; }
-.field { margin-bottom: 16px; }
-.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; letter-spacing: .04em; text-transform: uppercase; }
-.field input {
-  width: 100%; padding: 11px 14px;
-  background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: var(--radius); color: var(--text);
-  font-family: var(--font-body); font-size: 14px;
-  outline: none; transition: border var(--transition);
-}
-.field input:focus { border-color: var(--accent); }
-.api-url-field { margin-bottom: 24px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  gap: 8px; padding: 11px 20px;
-  border: none; border-radius: var(--radius);
-  font-family: var(--font-body); font-size: 14px; font-weight: 500;
-  cursor: pointer; transition: all var(--transition);
-}
-.btn-primary {
-  background: var(--accent); color: #0d0f12;
-  width: 100%;
-}
-.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
-.btn-sm { padding: 7px 14px; font-size: 13px; }
-.btn-ghost {
-  background: transparent; color: var(--text);
-  border: 1px solid var(--border2);
-}
-.btn-ghost:hover { border-color: var(--border2); background: var(--bg3); }
-.btn-danger { background: rgba(255,82,82,.15); color: var(--danger); border: 1px solid rgba(255,82,82,.25); }
-.btn-danger:hover { background: rgba(255,82,82,.25); }
-.btn-success { background: rgba(46,204,138,.15); color: var(--success); border: 1px solid rgba(46,204,138,.25); }
-.login-err { color: var(--danger); font-size: 13px; margin-top: 12px; display: none; }
+/* APP */
+#app{display:none;height:100vh}
+.layout{display:flex;height:100%}
 
-/* ── APP SHELL ──────────────── */
-#app { display: none; height: 100vh; }
-.layout { display: flex; height: 100%; }
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sidebar-header{padding:22px 20px 18px;border-bottom:1px solid var(--border)}
+.brand{font-family:var(--font-head);font-size:20px;font-weight:800;letter-spacing:-0.5px}
+.brand span{color:var(--accent)}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:1px}
+.sidebar-nav{flex:1;padding:12px 10px;overflow-y:auto}
+.nav-section{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:14px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:400;transition:all var(--transition);margin-bottom:1px;white-space:nowrap;overflow:hidden}
+.nav-item:hover{color:var(--text);background:var(--bg3)}
+.nav-item.active{color:var(--accent);background:rgba(212,242,64,.08)}
+.nav-icon{font-size:15px;min-width:18px;text-align:center}
+.sidebar-footer{padding:14px 10px;border-top:1px solid var(--border)}
+.user-chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;background:var(--bg3)}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#0d0f12;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:var(--font-head);flex-shrink:0}
+.user-info{min-width:0;flex:1}
+.user-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 
-/* ── SIDEBAR ────────────────── */
-.sidebar {
-  width: var(--sidebar); min-width: var(--sidebar);
-  background: var(--bg2);
-  border-right: 1px solid var(--border);
-  display: flex; flex-direction: column;
-  padding: 0;
-  overflow: hidden;
-}
-.sidebar-header {
-  padding: 22px 20px 18px;
-  border-bottom: 1px solid var(--border);
-}
-.brand {
-  font-family: var(--font-head);
-  font-size: 20px; font-weight: 800;
-  letter-spacing: -0.5px;
-}
-.brand span { color: var(--accent); }
-.brand-sub { font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 1px; }
-.sidebar-nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
-.nav-section { font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; padding: 14px 10px 6px; }
-.nav-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 10px; border-radius: 8px;
-  cursor: pointer; color: var(--muted);
-  font-size: 13px; font-weight: 400;
-  transition: all var(--transition);
-  margin-bottom: 1px;
-  white-space: nowrap; overflow: hidden;
-}
-.nav-item:hover { color: var(--text); background: var(--bg3); }
-.nav-item.active { color: var(--accent); background: rgba(212,242,64,.08); }
-.nav-icon { font-size: 15px; min-width: 18px; text-align: center; }
-.sidebar-footer {
-  padding: 14px 10px;
-  border-top: 1px solid var(--border);
-}
-.user-chip {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px; border-radius: 8px;
-  cursor: pointer; background: var(--bg3);
-}
-.user-avatar {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: var(--accent); color: #0d0f12;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 12px; font-family: var(--font-head);
-  flex-shrink: 0;
-}
-.user-info { min-width: 0; flex: 1; }
-.user-name { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-role { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:52px;min-height:52px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px}
+.page-title{font-family:var(--font-head);font-size:16px;font-weight:700;flex:1}
+.content{flex:1;overflow-y:auto;padding:24px}
 
-/* ── MAIN ───────────────────── */
-.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-.topbar {
-  height: 52px; min-height: 52px;
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center;
-  padding: 0 24px; gap: 12px;
-}
-.page-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; flex: 1; }
-.content { flex: 1; overflow-y: auto; padding: 24px; }
+/* CARDS / KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px 20px 16px;position:relative;overflow:hidden}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent-kpi,var(--accent));opacity:.5}
+.kpi-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.kpi-val{font-family:var(--font-head);font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1}
+.kpi-sub{font-size:12px;color:var(--muted);margin-top:8px}
+.kpi-sub .up{color:var(--success)}
+.kpi-sub .down{color:var(--danger)}
+.cards-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.02em}
 
-/* ── CARDS ──────────────────── */
-.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
-.kpi {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 20px 20px 16px;
-  position: relative; overflow: hidden;
-}
-.kpi::after {
-  content: ''; position: absolute;
-  bottom: 0; left: 0; right: 0; height: 2px;
-  background: var(--accent-kpi, var(--accent));
-  opacity: .5;
-}
-.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 10px; }
-.kpi-val { font-family: var(--font-head); font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
-.kpi-sub .up { color: var(--success); }
-.kpi-sub .down { color: var(--danger); }
+/* TABLE */
+.table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.table-toolbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.search-input{flex:1;max-width:280px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;transition:border var(--transition)}
+.search-input:focus{border-color:var(--accent)}
+.table-count{font-size:12px;color:var(--muted);margin-left:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{border-bottom:1px solid var(--border)}
+th{text-align:left;padding:10px 16px;font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+td{padding:11px 16px;border-bottom:1px solid var(--border);font-size:13px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--bg3)}
+.td-actions{display:flex;gap:6px;align-items:center}
 
-/* ── GRID CARDS ─────────────── */
-.cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
-.card {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 20px;
-}
-.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.card-title { font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:.02em}
+.badge-green{background:rgba(46,204,138,.12);color:var(--success)}
+.badge-red{background:rgba(255,82,82,.12);color:var(--danger)}
+.badge-warn{background:rgba(255,170,0,.12);color:var(--warn)}
+.badge-info{background:rgba(85,153,255,.12);color:var(--info)}
+.badge-gray{background:var(--bg3);color:var(--muted)}
+.badge-accent{background:rgba(212,242,64,.12);color:var(--accent)}
 
-/* ── TABLE ──────────────────── */
-.table-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.table-toolbar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
-.search-input {
-  flex: 1; max-width: 280px;
-  padding: 8px 12px;
-  background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: 8px; color: var(--text);
-  font-family: var(--font-body); font-size: 13px; outline: none;
-  transition: border var(--transition);
-}
-.search-input:focus { border-color: var(--accent); }
-.table-count { font-size: 12px; color: var(--muted); margin-left: auto; }
-table { width: 100%; border-collapse: collapse; }
-thead tr { border-bottom: 1px solid var(--border); }
-th {
-  text-align: left; padding: 10px 16px;
-  font-size: 11px; font-weight: 500; color: var(--muted);
-  text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
-}
-td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 13px; }
-tbody tr:last-child td { border-bottom: none; }
-tbody tr:hover td { background: var(--bg3); }
-.td-actions { display: flex; gap: 6px; align-items: center; }
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:28px 28px 24px;width:460px;max-width:96vw;max-height:90vh;overflow-y:auto}
+.modal-title{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
 
-/* ── BADGES ─────────────────── */
-.badge {
-  display: inline-flex; align-items: center;
-  padding: 3px 8px; border-radius: 20px;
-  font-size: 11px; font-weight: 500; letter-spacing: .02em;
-}
-.badge-green { background: rgba(46,204,138,.12); color: var(--success); }
-.badge-red   { background: rgba(255,82,82,.12);  color: var(--danger); }
-.badge-warn  { background: rgba(255,170,0,.12);  color: var(--warn); }
-.badge-info  { background: rgba(85,153,255,.12); color: var(--info); }
-.badge-gray  { background: var(--bg3); color: var(--muted); }
-.badge-accent{ background: rgba(212,242,64,.12); color: var(--accent); }
-
-/* ── MODAL ──────────────────── */
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 200;
-  background: rgba(0,0,0,.65);
-  display: flex; align-items: center; justify-content: center;
-  display: none;
-}
-.modal-overlay.open { display: flex; }
-.modal {
-  background: var(--bg2); border: 1px solid var(--border2);
-  border-radius: 16px; padding: 28px 28px 24px;
-  width: 460px; max-width: 96vw; max-height: 90vh; overflow-y: auto;
-}
-.modal-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; margin-bottom: 22px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.form-grid .full { grid-column: 1 / -1; }
-.form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
-
-/* ── ALERTS / EMPTY ─────────── */
-.empty { text-align: center; padding: 48px 24px; color: var(--muted); }
-.empty-icon { font-size: 36px; margin-bottom: 12px; }
-.empty-text { font-size: 14px; }
-.alert {
-  padding: 12px 16px; border-radius: 8px;
-  font-size: 13px; margin-bottom: 14px;
-}
-.alert-danger { background: rgba(255,82,82,.1); border: 1px solid rgba(255,82,82,.2); color: var(--danger); }
-.alert-success { background: rgba(46,204,138,.1); border: 1px solid rgba(46,204,138,.2); color: var(--success); }
-
-/* ── LOADING ────────────────── */
-.loading { display: flex; align-items: center; justify-content: center; padding: 48px; color: var(--muted); gap: 10px; }
-.spinner {
-  width: 18px; height: 18px; border: 2px solid var(--border2);
-  border-top-color: var(--accent); border-radius: 50%;
-  animation: spin .6s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ── FINANCIAL STATS ──────── */
-.fin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-.fin-card {
-  background: var(--bg3); border-radius: 8px; padding: 16px;
-  border: 1px solid var(--border);
-}
-.fin-card-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
-.fin-card-val { font-family: var(--font-head); font-size: 22px; font-weight: 800; }
-
-/* ── STOCK INDICATOR ──────── */
-.stock-bar { display: flex; align-items: center; gap: 8px; }
-.bar-track { flex: 1; height: 4px; background: var(--bg3); border-radius: 2px; }
-.bar-fill { height: 100%; border-radius: 2px; transition: width .3s; }
-
-/* ── TOAST ───────────────── */
-#toast {
-  position: fixed; bottom: 24px; right: 24px; z-index: 999;
-  background: var(--bg2); border: 1px solid var(--border2);
-  border-radius: 10px; padding: 13px 18px;
-  font-size: 13px; box-shadow: 0 8px 32px rgba(0,0,0,.4);
-  transform: translateY(80px); opacity: 0;
-  transition: all .25s cubic-bezier(.34,1.56,.64,1);
-  pointer-events: none; max-width: 320px;
-}
-#toast.show { transform: translateY(0); opacity: 1; }
-#toast.t-success { border-color: rgba(46,204,138,.3); }
-#toast.t-danger  { border-color: rgba(255,82,82,.3); }
-
-/* ── DASHBOARD CHART (CSS) ── */
-.bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 100px; padding-top: 8px; }
-.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.bar-body { width: 100%; border-radius: 4px 4px 0 0; transition: height .4s; background: rgba(212,242,64,.3); min-height: 4px; }
-.bar-body.alt { background: rgba(85,153,255,.3); }
-.bar-label { font-size: 9px; color: var(--muted); text-align: center; }
-
-/* ── RECENT SALES TABLE ─── */
-.recent-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); }
-.recent-row:last-child { border-bottom: none; }
-.recent-num { font-size: 12px; color: var(--muted); min-width: 80px; }
-.recent-name { flex: 1; font-size: 13px; }
-.recent-val { font-size: 13px; font-weight: 500; text-align: right; }
+/* MISC */
+.empty{text-align:center;padding:48px 24px;color:var(--muted)}
+.empty-icon{font-size:36px;margin-bottom:12px}
+.empty-text{font-size:14px}
+.alert{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.alert-danger{background:rgba(255,82,82,.1);border:1px solid rgba(255,82,82,.2);color:var(--danger)}
+.loading{display:flex;align-items:center;justify-content:center;padding:48px;color:var(--muted);gap:10px}
+.spinner{width:18px;height:18px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fin-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fin-card{background:var(--bg3);border-radius:8px;padding:16px;border:1px solid var(--border)}
+.fin-card-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.fin-card-val{font-family:var(--font-head);font-size:22px;font-weight:800}
+.stock-bar{display:flex;align-items:center;gap:8px}
+.bar-track{flex:1;height:4px;background:var(--bg3);border-radius:2px}
+.bar-fill{height:100%;border-radius:2px;transition:width .3s}
+#toast{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:13px 18px;font-size:13px;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateY(80px);opacity:0;transition:all .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none;max-width:320px}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.t-success{border-color:rgba(46,204,138,.3)}
+#toast.t-danger{border-color:rgba(255,82,82,.3)}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:100px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-body{width:100%;border-radius:4px 4px 0 0;transition:height .4s;background:rgba(212,242,64,.3);min-height:4px}
+.bar-body.alt{background:rgba(85,153,255,.3)}
+.bar-label{font-size:9px;color:var(--muted);text-align:center}
+.recent-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.recent-row:last-child{border-bottom:none}
+.recent-num{font-size:12px;color:var(--muted);min-width:80px}
+.recent-name{flex:1;font-size:13px}
+.recent-val{font-size:13px;font-weight:500;text-align:right}
 </style>
 </head>
 <body>
 
-<!-- ═══ LOGIN ═══════════════════════════════════════════ -->
+<!-- LOGIN -->
 <div id="login-screen">
   <div class="login-box">
     <div class="login-logo">Kink<span>Sist</span></div>
     <div class="login-sub">Sistema ERP — Ramo Alimentício</div>
-    <div class="field api-url-field">
-      <label>URL da API</label>
-      <input type="text" id="api-url" placeholder="https://kinksist-api.onrender.com" value="https://kinksist-api.onrender.com"/>
-    </div>
     <div class="field">
       <label>E-mail</label>
       <input type="email" id="login-email" placeholder="admin@kinksist.com" value="admin@kinksist.com"/>
@@ -341,11 +174,9 @@ tbody tr:hover td { background: var(--bg3); }
   </div>
 </div>
 
-<!-- ═══ APP ══════════════════════════════════════════════ -->
+<!-- APP -->
 <div id="app">
   <div class="layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sidebar-header">
         <div class="brand">Kink<span>Sist</span></div>
@@ -353,56 +184,31 @@ tbody tr:hover td { background: var(--bg3); }
       </div>
       <nav class="sidebar-nav">
         <div class="nav-section">Principal</div>
-        <div class="nav-item active" onclick="navigate('dashboard')">
-          <span class="nav-icon">📊</span> Dashboard
-        </div>
-
+        <div class="nav-item active" onclick="navigate('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
         <div class="nav-section">Cadastros</div>
-        <div class="nav-item" onclick="navigate('products')">
-          <span class="nav-icon">📦</span> Produtos
-        </div>
-        <div class="nav-item" onclick="navigate('customers')">
-          <span class="nav-icon">👥</span> Clientes
-        </div>
-        <div class="nav-item" onclick="navigate('suppliers')">
-          <span class="nav-icon">🏭</span> Fornecedores
-        </div>
-
+        <div class="nav-item" onclick="navigate('products')"><span class="nav-icon">📦</span> Produtos</div>
+        <div class="nav-item" onclick="navigate('customers')"><span class="nav-icon">👥</span> Clientes</div>
+        <div class="nav-item" onclick="navigate('suppliers')"><span class="nav-icon">🏭</span> Fornecedores</div>
         <div class="nav-section">Operações</div>
-        <div class="nav-item" onclick="navigate('stock')">
-          <span class="nav-icon">🏪</span> Estoque
-        </div>
-        <div class="nav-item" onclick="navigate('recipes')">
-          <span class="nav-icon">📋</span> Receitas
-        </div>
-        <div class="nav-item" onclick="navigate('productions')">
-          <span class="nav-icon">⚙️</span> Produção
-        </div>
-        <div class="nav-item" onclick="navigate('purchases')">
-          <span class="nav-icon">🛒</span> Compras
-        </div>
-        <div class="nav-item" onclick="navigate('sales')">
-          <span class="nav-icon">💸</span> Vendas
-        </div>
-
+        <div class="nav-item" onclick="navigate('stock')"><span class="nav-icon">🏪</span> Estoque</div>
+        <div class="nav-item" onclick="navigate('recipes')"><span class="nav-icon">📋</span> Receitas</div>
+        <div class="nav-item" onclick="navigate('productions')"><span class="nav-icon">⚙️</span> Produção</div>
+        <div class="nav-item" onclick="navigate('purchases')"><span class="nav-icon">🛒</span> Compras</div>
+        <div class="nav-item" onclick="navigate('sales')"><span class="nav-icon">💸</span> Vendas</div>
         <div class="nav-section">Financeiro</div>
-        <div class="nav-item" onclick="navigate('financial')">
-          <span class="nav-icon">💰</span> Financeiro
-        </div>
+        <div class="nav-item" onclick="navigate('financial')"><span class="nav-icon">💰</span> Financeiro</div>
       </nav>
       <div class="sidebar-footer">
         <div class="user-chip" onclick="doLogout()">
           <div class="user-avatar" id="user-avatar">A</div>
           <div class="user-info">
-            <div class="user-name" id="user-name">Usuário</div>
-            <div class="user-role" id="user-role">Admin</div>
+            <div class="user-name" id="user-name">Admin</div>
+            <div class="user-role" id="user-role">ADMIN</div>
           </div>
           <span style="color:var(--muted);font-size:13px">↩</span>
         </div>
       </div>
     </aside>
-
-    <!-- MAIN -->
     <main class="main">
       <div class="topbar">
         <div class="page-title" id="page-title">Dashboard</div>
@@ -415,77 +221,74 @@ tbody tr:hover td { background: var(--bg3); }
   </div>
 </div>
 
-<!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
   <div class="modal" id="modal-box">
     <div class="modal-title" id="modal-title">Modal</div>
     <div id="modal-body"></div>
   </div>
 </div>
-
-<!-- TOAST -->
 <div id="toast"></div>
 
 <script>
 // ═══════════════════════════════════════
+// CREDENTIALS (altere aqui para mudar login)
+// ═══════════════════════════════════════
+const USERS_DB = [
+  { id: '1', email: 'admin@kinksist.com', password: 'admin@123', name: 'Administrador', role: 'ADMIN' }
+];
+
+// ═══════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════
-let API = '';
-let TOKEN = '';
 let USER = null;
 let currentPage = 'dashboard';
 
 // ═══════════════════════════════════════
-// API HELPER
+// LOCALSTORAGE DB
 // ═══════════════════════════════════════
-async function api(path, opts = {}) {
-  const headers = { 'Content-Type': 'application/json' };
-  if (TOKEN) headers['Authorization'] = `Bearer ${TOKEN}`;
-  const res = await fetch(`${API}/api/v1${path}`, { headers, ...opts });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || data.message || 'Erro na requisição');
-  return data;
+function dbGet(key) {
+  try { return JSON.parse(localStorage.getItem('ks_' + key) || '[]'); } catch { return []; }
 }
+function dbSet(key, data) {
+  localStorage.setItem('ks_' + key, JSON.stringify(data));
+}
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+function nowISO() { return new Date().toISOString(); }
 
 // ═══════════════════════════════════════
 // AUTH
 // ═══════════════════════════════════════
-async function doLogin() {
-  const apiUrl = document.getElementById('api-url').value.trim().replace(/\/$/, '');
-  const email  = document.getElementById('login-email').value.trim();
-  const pass   = document.getElementById('login-pass').value;
-  const err    = document.getElementById('login-err');
-  const btn    = document.getElementById('login-btn-text');
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const err   = document.getElementById('login-err');
+  const btn   = document.getElementById('login-btn-text');
 
-  if (!apiUrl) { err.textContent = 'Informe a URL da API'; err.style.display = 'block'; return; }
-
-  API = apiUrl;
   btn.textContent = 'Entrando...';
   err.style.display = 'none';
 
-  try {
-    const data = await api('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password: pass }),
-    });
-    TOKEN = data.token;
-    USER  = data.user;
-    document.getElementById('user-name').textContent = USER.name;
-    document.getElementById('user-role').textContent = USER.role;
-    document.getElementById('user-avatar').textContent = USER.name[0].toUpperCase();
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    navigate('dashboard');
-  } catch (e) {
-    err.textContent = e.message || 'Falha no login. Verifique a URL da API e credenciais.';
-    err.style.display = 'block';
-  } finally {
+  setTimeout(() => {
+    const found = USERS_DB.find(u => u.email === email && u.password === pass);
+    if (found) {
+      USER = found;
+      document.getElementById('user-name').textContent = USER.name;
+      document.getElementById('user-role').textContent = USER.role;
+      document.getElementById('user-avatar').textContent = USER.name[0].toUpperCase();
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      navigate('dashboard');
+    } else {
+      err.textContent = 'E-mail ou senha incorretos.';
+      err.style.display = 'block';
+    }
     btn.textContent = 'Entrar';
-  }
+  }, 300);
 }
 
 function doLogout() {
-  TOKEN = ''; USER = null;
+  USER = null;
   document.getElementById('app').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
 }
@@ -513,37 +316,26 @@ const pages = {
 function navigate(page) {
   currentPage = page;
   document.querySelectorAll('.nav-item').forEach(el => {
-    el.classList.toggle('active', el.textContent.trim().toLowerCase().includes(pages[page]?.title?.toLowerCase()?.split(' ')[0] || ''));
+    el.classList.toggle('active', el.dataset.page === page);
+  });
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if (el.getAttribute('onclick') && el.getAttribute('onclick').includes(`'${page}'`)) el.classList.add('active');
+    else el.classList.remove('active');
   });
   document.getElementById('page-title').textContent = pages[page]?.title || page;
   document.getElementById('topbar-actions').innerHTML = '';
-  const content = document.getElementById('content');
-  content.innerHTML = '<div class="loading"><div class="spinner"></div> Carregando...</div>';
-  pages[page]?.render?.();
+  document.getElementById('content').innerHTML = '<div class="loading"><div class="spinner"></div> Carregando...</div>';
+  setTimeout(() => pages[page]?.render?.(), 80);
 }
 
 // ═══════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════
-function R(n, currency = true) {
-  if (currency) return 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
-  return Number(n || 0).toLocaleString('pt-BR');
-}
+function R(n) { return 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 }); }
 function fmt(d) { return d ? new Date(d).toLocaleDateString('pt-BR') : '—'; }
 function badge(status) {
-  const map = {
-    PENDING:'badge-warn', CONFIRMED:'badge-info', DELIVERED:'badge-green', CANCELLED:'badge-red',
-    IN_PROGRESS:'badge-info', FINISHED:'badge-green', PLANNED:'badge-gray',
-    RECEIVED:'badge-green', APPROVED:'badge-info', PARTIAL:'badge-warn',
-    PAID:'badge-green', OVERDUE:'badge-red', READY:'badge-accent',
-    IN_PRODUCTION:'badge-info',
-  };
-  const labels = {
-    PENDING:'Pendente', CONFIRMED:'Confirmado', DELIVERED:'Entregue', CANCELLED:'Cancelado',
-    IN_PROGRESS:'Em andamento', FINISHED:'Finalizado', PLANNED:'Planejado',
-    RECEIVED:'Recebido', APPROVED:'Aprovado', PARTIAL:'Parcial',
-    PAID:'Pago', OVERDUE:'Vencido', READY:'Pronto', IN_PRODUCTION:'Em Produção',
-  };
+  const map = { PENDING:'badge-warn',CONFIRMED:'badge-info',DELIVERED:'badge-green',CANCELLED:'badge-red',IN_PROGRESS:'badge-info',FINISHED:'badge-green',PLANNED:'badge-gray',RECEIVED:'badge-green',APPROVED:'badge-info',PARTIAL:'badge-warn',PAID:'badge-green',OVERDUE:'badge-red',READY:'badge-accent',IN_PRODUCTION:'badge-info',ENTRY:'badge-green',EXIT:'badge-red',LOSS:'badge-red',ADJUSTMENT:'badge-warn' };
+  const labels = { PENDING:'Pendente',CONFIRMED:'Confirmado',DELIVERED:'Entregue',CANCELLED:'Cancelado',IN_PROGRESS:'Em andamento',FINISHED:'Finalizado',PLANNED:'Planejado',RECEIVED:'Recebido',APPROVED:'Aprovado',PARTIAL:'Parcial',PAID:'Pago',OVERDUE:'Vencido',READY:'Pronto',IN_PRODUCTION:'Em Produção',ENTRY:'Entrada',EXIT:'Saída',LOSS:'Perda',ADJUSTMENT:'Ajuste' };
   return `<span class="badge ${map[status]||'badge-gray'}">${labels[status]||status}</span>`;
 }
 function setContent(html) { document.getElementById('content').innerHTML = html; }
@@ -558,227 +350,184 @@ function openModal(title, bodyHtml) {
   document.getElementById('modal-body').innerHTML = bodyHtml;
   document.getElementById('modal-overlay').classList.add('open');
 }
-function closeModal(e) {
-  if (e.target === document.getElementById('modal-overlay')) {
-    document.getElementById('modal-overlay').classList.remove('open');
-  }
-}
+function closeModal(e) { if (e.target === document.getElementById('modal-overlay')) document.getElementById('modal-overlay').classList.remove('open'); }
 function closeModalForce() { document.getElementById('modal-overlay').classList.remove('open'); }
-
 function tableWrap(toolbar, thead, tbody, count) {
-  return `
-  <div class="table-wrap">
-    <div class="table-toolbar">
-      ${toolbar}
-      <span class="table-count">${count} registro${count !== 1 ? 's' : ''}</span>
-    </div>
-    <table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>
-  </div>`;
+  return `<div class="table-wrap"><div class="table-toolbar">${toolbar}<span class="table-count">${count} registro${count !== 1 ? 's' : ''}</span></div><table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table></div>`;
 }
+function selectStyle() { return 'width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font-body);font-size:14px;outline:none'; }
 
 // ═══════════════════════════════════════
 // DASHBOARD
 // ═══════════════════════════════════════
-async function renderDashboard() {
-  try {
-    const [dash, chart] = await Promise.all([
-      api('/dashboard'),
-      api('/dashboard/monthly-chart'),
-    ]);
-    const s = dash.sales || {};
-    const growthSign = (s.growth||0) >= 0 ? 'up' : 'down';
-    const growthIcon = (s.growth||0) >= 0 ? '▲' : '▼';
-    const maxVal = Math.max(...chart.map(m => Math.max(m.sales||0, m.purchases||0)), 1);
+function renderDashboard() {
+  const products   = dbGet('products').filter(p => p.active !== false);
+  const customers  = dbGet('customers').filter(c => c.active !== false);
+  const suppliers  = dbGet('suppliers').filter(s => s.active !== false);
+  const sales      = dbGet('sales');
+  const purchases  = dbGet('purchases');
+  const payables   = dbGet('payables');
+  const receivables= dbGet('receivables');
+  const productions= dbGet('productions');
 
-    setContent(`
-    <div class="kpi-grid">
-      <div class="kpi" style="--accent-kpi:var(--accent)">
-        <div class="kpi-label">Vendas do Mês</div>
-        <div class="kpi-val">${R(s.thisMonth?.total)}</div>
-        <div class="kpi-sub"><span class="${growthSign}">${growthIcon} ${Math.abs(s.growth||0).toFixed(1)}%</span> vs mês anterior</div>
-      </div>
-      <div class="kpi" style="--accent-kpi:var(--info)">
-        <div class="kpi-label">Pedidos este mês</div>
-        <div class="kpi-val">${s.thisMonth?.count || 0}</div>
-        <div class="kpi-sub">Vendas confirmadas</div>
-      </div>
-      <div class="kpi" style="--accent-kpi:var(--danger)">
-        <div class="kpi-label">A Pagar (vencido)</div>
-        <div class="kpi-val">${R(dash.financial?.payables?.overdue?.total)}</div>
-        <div class="kpi-sub">${dash.financial?.payables?.overdue?.count||0} contas vencidas</div>
-      </div>
-      <div class="kpi" style="--accent-kpi:var(--warn)">
-        <div class="kpi-label">Estoque Baixo</div>
-        <div class="kpi-val">${dash.stock?.lowStock || 0}</div>
-        <div class="kpi-sub">${dash.stock?.outOfStock||0} produtos zerados</div>
-      </div>
-    </div>
+  const now = new Date();
+  const thisMonth = now.getMonth();
+  const thisYear  = now.getFullYear();
 
-    <div class="cards-row">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Vendas x Compras (6 meses)</div>
-        </div>
-        <div class="bar-chart">
-          ${chart.map(m => `
-            <div class="bar-col">
-              <div style="display:flex;gap:2px;align-items:flex-end;width:100%;height:80px">
-                <div class="bar-body" style="height:${Math.round((m.sales/maxVal)*80)}px;flex:1"></div>
-                <div class="bar-body alt" style="height:${Math.round((m.purchases/maxVal)*80)}px;flex:1"></div>
-              </div>
-              <div class="bar-label">${m.month}</div>
-            </div>`).join('')}
-        </div>
-        <div style="display:flex;gap:16px;margin-top:12px;">
-          <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px">
-            <span style="width:10px;height:10px;background:rgba(212,242,64,.3);border-radius:2px;display:inline-block"></span>Vendas</span>
-          <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px">
-            <span style="width:10px;height:10px;background:rgba(85,153,255,.3);border-radius:2px;display:inline-block"></span>Compras</span>
-        </div>
-      </div>
+  const salesThisMonth = sales.filter(s => { const d = new Date(s.createdAt); return d.getMonth()===thisMonth && d.getFullYear()===thisYear && s.status !== 'CANCELLED'; });
+  const totalSales = salesThisMonth.reduce((a,s) => a + (s.finalTotal||0), 0);
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Últimos Pedidos</div>
-          <button class="btn btn-sm btn-ghost" onclick="navigate('sales')">Ver todos</button>
-        </div>
-        ${(dash.recentSales||[]).slice(0,6).map(o => `
-          <div class="recent-row">
-            <div class="recent-num">${o.number}</div>
-            <div class="recent-name">${o.customer?.name||'—'}</div>
-            <div>${badge(o.status)}</div>
-            <div class="recent-val">${R(o.finalTotal)}</div>
-          </div>`).join('')||'<div class="empty"><div class="empty-text">Nenhum pedido</div></div>'}
-      </div>
-    </div>
+  const overduePayables = payables.filter(p => p.status !== 'PAID' && new Date(p.dueDate) < now);
+  const totalOverdue = overduePayables.reduce((a,p) => a + (p.amount||0), 0);
 
-    <div class="cards-row">
-      <div class="card">
-        <div class="card-header"><div class="card-title">Visão Geral</div></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          ${[
-            ['Produtos', dash.overview?.totalProducts||0],
-            ['Clientes', dash.overview?.totalCustomers||0],
-            ['Fornecedores', dash.overview?.totalSuppliers||0],
-            ['Usuários ativos', dash.overview?.activeUsers||0],
-          ].map(([l,v]) => `
-            <div style="background:var(--bg3);border-radius:8px;padding:12px 14px">
-              <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${l}</div>
-              <div style="font-family:var(--font-head);font-size:22px;font-weight:800">${v}</div>
-            </div>`).join('')}
-        </div>
-      </div>
+  const lowStock = products.filter(p => p.currentStock <= p.minStock && p.currentStock > 0).length;
+  const outOfStock = products.filter(p => (p.currentStock||0) <= 0).length;
 
-      <div class="card">
-        <div class="card-header"><div class="card-title">Produção</div></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          ${[
-            ['Este mês', dash.production?.thisMonth||0, 'var(--accent)'],
-            ['Em andamento', dash.production?.inProgress||0, 'var(--info)'],
-            ['A Receber', R(dash.financial?.receivables?.pending?.total), 'var(--success)'],
-            ['A Pagar', R(dash.financial?.payables?.pending?.total), 'var(--warn)'],
-          ].map(([l,v,c]) => `
-            <div style="background:var(--bg3);border-radius:8px;padding:12px 14px">
-              <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${l}</div>
-              <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:${c}">${v}</div>
-            </div>`).join('')}
-        </div>
-      </div>
-    </div>`);
-  } catch(e) {
-    setContent(`<div class="alert alert-danger">Erro ao carregar dashboard: ${e.message}</div>`);
+  const inProgress = productions.filter(p => p.status === 'IN_PROGRESS').length;
+  const prodThisMonth = productions.filter(p => { const d = new Date(p.createdAt); return d.getMonth()===thisMonth && d.getFullYear()===thisYear; }).length;
+
+  const pendingReceivables = receivables.filter(r => r.status !== 'PAID');
+  const totalPendingRec = pendingReceivables.reduce((a,r) => a + (r.amount||0), 0);
+  const pendingPayables2 = payables.filter(p => p.status !== 'PAID');
+  const totalPendingPay = pendingPayables2.reduce((a,p) => a + (p.amount||0), 0);
+
+  // 6-month chart
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(thisYear, thisMonth - i, 1);
+    const m = d.getMonth(); const y = d.getFullYear();
+    const s = sales.filter(x => { const dd=new Date(x.createdAt); return dd.getMonth()===m && dd.getFullYear()===y && x.status!=='CANCELLED'; }).reduce((a,x)=>a+(x.finalTotal||0),0);
+    const p = purchases.filter(x => { const dd=new Date(x.createdAt); return dd.getMonth()===m && dd.getFullYear()===y && x.status!=='CANCELLED'; }).reduce((a,x)=>a+(x.finalTotal||0),0);
+    months.push({ month: d.toLocaleDateString('pt-BR',{month:'short'}), sales: s, purchases: p });
   }
+  const maxVal = Math.max(...months.map(m => Math.max(m.sales,m.purchases)), 1);
+  const recentSales = [...sales].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,6);
+
+  setContent(`
+  <div class="kpi-grid">
+    <div class="kpi" style="--accent-kpi:var(--accent)">
+      <div class="kpi-label">Vendas do Mês</div>
+      <div class="kpi-val">${R(totalSales)}</div>
+      <div class="kpi-sub">${salesThisMonth.length} pedidos confirmados</div>
+    </div>
+    <div class="kpi" style="--accent-kpi:var(--info)">
+      <div class="kpi-label">Pedidos este mês</div>
+      <div class="kpi-val">${salesThisMonth.length}</div>
+      <div class="kpi-sub">Vendas do mês atual</div>
+    </div>
+    <div class="kpi" style="--accent-kpi:var(--danger)">
+      <div class="kpi-label">A Pagar (vencido)</div>
+      <div class="kpi-val">${R(totalOverdue)}</div>
+      <div class="kpi-sub">${overduePayables.length} contas vencidas</div>
+    </div>
+    <div class="kpi" style="--accent-kpi:var(--warn)">
+      <div class="kpi-label">Estoque Baixo</div>
+      <div class="kpi-val">${lowStock}</div>
+      <div class="kpi-sub">${outOfStock} produtos zerados</div>
+    </div>
+  </div>
+  <div class="cards-row">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Vendas x Compras (6 meses)</div></div>
+      <div class="bar-chart">
+        ${months.map(m=>`<div class="bar-col">
+          <div style="display:flex;gap:2px;align-items:flex-end;width:100%;height:80px">
+            <div class="bar-body" style="height:${Math.round((m.sales/maxVal)*80)}px;flex:1"></div>
+            <div class="bar-body alt" style="height:${Math.round((m.purchases/maxVal)*80)}px;flex:1"></div>
+          </div>
+          <div class="bar-label">${m.month}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:16px;margin-top:12px">
+        <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:rgba(212,242,64,.3);border-radius:2px;display:inline-block"></span>Vendas</span>
+        <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:rgba(85,153,255,.3);border-radius:2px;display:inline-block"></span>Compras</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Últimos Pedidos</div><button class="btn btn-sm btn-ghost" onclick="navigate('sales')">Ver todos</button></div>
+      ${recentSales.length ? recentSales.map(o=>`<div class="recent-row">
+        <div class="recent-num">${o.number}</div>
+        <div class="recent-name">${o.customerName||'—'}</div>
+        <div>${badge(o.status)}</div>
+        <div class="recent-val">${R(o.finalTotal)}</div>
+      </div>`).join('') : '<div class="empty"><div class="empty-text">Nenhum pedido</div></div>'}
+    </div>
+  </div>
+  <div class="cards-row">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Visão Geral</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${[['Produtos',products.length],['Clientes',customers.length],['Fornecedores',suppliers.length],['Usuários',USERS_DB.length]].map(([l,v])=>`
+          <div style="background:var(--bg3);border-radius:8px;padding:12px 14px">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${l}</div>
+            <div style="font-family:var(--font-head);font-size:22px;font-weight:800">${v}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Produção & Financeiro</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${[['Produções mês',prodThisMonth,'var(--accent)'],['Em andamento',inProgress,'var(--info)'],['A Receber',R(totalPendingRec),'var(--success)'],['A Pagar',R(totalPendingPay),'var(--warn)']].map(([l,v,c])=>`
+          <div style="background:var(--bg3);border-radius:8px;padding:12px 14px">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${l}</div>
+            <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:${c}">${v}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>`);
 }
 
 // ═══════════════════════════════════════
 // PRODUCTS
 // ═══════════════════════════════════════
-async function renderProducts(search = '') {
-  document.getElementById('topbar-actions').innerHTML =
-    `<button class="btn btn-sm btn-primary" onclick="openProductModal()">+ Novo Produto</button>`;
-  try {
-    const res = await api(`/products?limit=50&search=${encodeURIComponent(search)}`);
-    const rows = (res.data||[]).map(p => {
-      const pct = p.maxStock > 0 ? Math.min(100, Math.round((p.currentStock/p.maxStock)*100)) : 0;
-      const color = p.currentStock <= 0 ? 'var(--danger)' : p.currentStock <= p.minStock ? 'var(--warn)' : 'var(--success)';
-      return `<tr>
-        <td><strong>${p.code}</strong></td>
-        <td>${p.name}</td>
-        <td><span class="badge badge-gray">${p.type}</span></td>
-        <td>${p.unit}</td>
-        <td>${R(p.costPrice)}</td>
-        <td>${R(p.salePrice)}</td>
-        <td>
-          <div class="stock-bar">
-            <span style="font-size:13px;min-width:40px;color:${color}">${Number(p.currentStock).toFixed(1)}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
-          </div>
-        </td>
-        <td class="td-actions">
-          <button class="btn btn-sm btn-ghost" onclick="openProductModal(${JSON.stringify(JSON.stringify(p))})">Editar</button>
-        </td>
-      </tr>`;
-    }).join('');
-
-    setContent(tableWrap(
-      `<input class="search-input" placeholder="Buscar produto..." value="${search}" onkeyup="if(event.key==='Enter')renderProducts(this.value)">
-       <button class="btn btn-sm btn-ghost" onclick="navigate('stock')">📦 Movimentar Estoque</button>`,
-      `<th>Código</th><th>Nome</th><th>Tipo</th><th>Un.</th><th>Custo</th><th>Venda</th><th>Estoque</th><th></th>`,
-      rows || `<tr><td colspan="8"><div class="empty"><div class="empty-icon">📦</div><div class="empty-text">Nenhum produto encontrado</div></div></td></tr>`,
-      res.pagination?.total || 0
-    ));
-  } catch(e) {
-    setContent(`<div class="alert alert-danger">${e.message}</div>`);
-  }
+function renderProducts(search = '') {
+  document.getElementById('topbar-actions').innerHTML = `<button class="btn btn-sm btn-primary" onclick="openProductModal()">+ Novo Produto</button>`;
+  const all = dbGet('products').filter(p => p.active !== false);
+  const filtered = search ? all.filter(p => p.name.toLowerCase().includes(search.toLowerCase()) || (p.code||'').toLowerCase().includes(search.toLowerCase())) : all;
+  const rows = filtered.map(p => {
+    const pct = p.maxStock > 0 ? Math.min(100, Math.round(((p.currentStock||0)/p.maxStock)*100)) : 0;
+    const color = (p.currentStock||0) <= 0 ? 'var(--danger)' : (p.currentStock||0) <= (p.minStock||0) ? 'var(--warn)' : 'var(--success)';
+    return `<tr>
+      <td><strong>${p.code||'—'}</strong></td>
+      <td>${p.name}</td>
+      <td><span class="badge badge-gray">${p.type||'—'}</span></td>
+      <td>${p.unit||'—'}</td>
+      <td>${R(p.costPrice)}</td>
+      <td>${R(p.salePrice)}</td>
+      <td><div class="stock-bar"><span style="font-size:13px;min-width:40px;color:${color}">${Number(p.currentStock||0).toFixed(1)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div></div></td>
+      <td class="td-actions">
+        <button class="btn btn-sm btn-ghost" onclick='openProductModal(${JSON.stringify(JSON.stringify(p))})'>Editar</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteProduct('${p.id}')">×</button>
+      </td>
+    </tr>`;
+  }).join('');
+  setContent(tableWrap(
+    `<input class="search-input" placeholder="Buscar produto..." value="${search}" onkeyup="if(event.key==='Enter')renderProducts(this.value)">
+     <button class="btn btn-sm btn-ghost" onclick="navigate('stock')">📦 Movimentar</button>`,
+    `<th>Código</th><th>Nome</th><th>Tipo</th><th>Un.</th><th>Custo</th><th>Venda</th><th>Estoque</th><th></th>`,
+    rows || `<tr><td colspan="8"><div class="empty"><div class="empty-icon">📦</div><div class="empty-text">Nenhum produto</div></div></td></tr>`,
+    filtered.length
+  ));
 }
 
 function openProductModal(jsonStr) {
   const p = jsonStr ? JSON.parse(jsonStr) : null;
   openModal(p ? 'Editar Produto' : 'Novo Produto', `
     <div class="form-grid">
-      <div class="field">
-        <label>Código *</label>
-        <input id="f-code" value="${p?.code||''}" placeholder="ING-001"/>
-      </div>
-      <div class="field">
-        <label>Tipo *</label>
-        <select id="f-type" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font-body)">
-          ${['INGREDIENT','FINISHED_PRODUCT','PACKAGING','CONSUMABLE'].map(t =>
-            `<option value="${t}" ${p?.type===t?'selected':''}>${t}</option>`).join('')}
+      <div class="field"><label>Código *</label><input id="f-code" value="${p?.code||''}" placeholder="ING-001"/></div>
+      <div class="field"><label>Tipo *</label>
+        <select id="f-type" style="${selectStyle()}">
+          ${['INGREDIENT','FINISHED_PRODUCT','PACKAGING','CONSUMABLE'].map(t=>`<option value="${t}" ${p?.type===t?'selected':''}>${t}</option>`).join('')}
         </select>
       </div>
-      <div class="field full">
-        <label>Nome *</label>
-        <input id="f-name" value="${p?.name||''}" placeholder="Nome do produto"/>
-      </div>
-      <div class="field">
-        <label>Unidade *</label>
-        <input id="f-unit" value="${p?.unit||''}" placeholder="kg, L, un..."/>
-      </div>
-      <div class="field">
-        <label>Validade (dias)</label>
-        <input id="f-validity" type="number" value="${p?.validity||''}" placeholder="30"/>
-      </div>
-      <div class="field">
-        <label>Preço de Custo</label>
-        <input id="f-cost" type="number" step="0.01" value="${p?.costPrice||0}"/>
-      </div>
-      <div class="field">
-        <label>Preço de Venda</label>
-        <input id="f-sale" type="number" step="0.01" value="${p?.salePrice||0}"/>
-      </div>
-      <div class="field">
-        <label>Estoque Mínimo</label>
-        <input id="f-min" type="number" step="0.1" value="${p?.minStock||0}"/>
-      </div>
-      <div class="field">
-        <label>Estoque Máximo</label>
-        <input id="f-max" type="number" step="0.1" value="${p?.maxStock||0}"/>
-      </div>
-      <div class="field full">
-        <label>Observações</label>
-        <input id="f-notes" value="${p?.notes||''}" placeholder="Opcional"/>
-      </div>
+      <div class="field full"><label>Nome *</label><input id="f-name" value="${p?.name||''}" placeholder="Nome do produto"/></div>
+      <div class="field"><label>Unidade *</label><input id="f-unit" value="${p?.unit||''}" placeholder="kg, L, un..."/></div>
+      <div class="field"><label>Validade (dias)</label><input id="f-validity" type="number" value="${p?.validity||''}"/></div>
+      <div class="field"><label>Preço de Custo</label><input id="f-cost" type="number" step="0.01" value="${p?.costPrice||0}"/></div>
+      <div class="field"><label>Preço de Venda</label><input id="f-sale" type="number" step="0.01" value="${p?.salePrice||0}"/></div>
+      <div class="field"><label>Estoque Mínimo</label><input id="f-min" type="number" step="0.1" value="${p?.minStock||0}"/></div>
+      <div class="field"><label>Estoque Máximo</label><input id="f-max" type="number" step="0.1" value="${p?.maxStock||0}"/></div>
+      <div class="field full"><label>Observações</label><input id="f-notes" value="${p?.notes||''}"/></div>
     </div>
     <div class="form-actions">
       <button class="btn btn-ghost" onclick="closeModalForce()">Cancelar</button>
@@ -786,7 +535,7 @@ function openProductModal(jsonStr) {
     </div>`);
 }
 
-async function saveProduct(id) {
+function saveProduct(id) {
   const body = {
     code: document.getElementById('f-code').value,
     name: document.getElementById('f-name').value,
@@ -794,46 +543,58 @@ async function saveProduct(id) {
     unit: document.getElementById('f-unit').value,
     costPrice: +document.getElementById('f-cost').value,
     salePrice: +document.getElementById('f-sale').value,
-    minStock:  +document.getElementById('f-min').value,
-    maxStock:  +document.getElementById('f-max').value,
-    notes: document.getElementById('f-notes').value || undefined,
-    validity: document.getElementById('f-validity').value ? +document.getElementById('f-validity').value : undefined,
+    minStock: +document.getElementById('f-min').value,
+    maxStock: +document.getElementById('f-max').value,
+    notes: document.getElementById('f-notes').value,
+    validity: document.getElementById('f-validity').value ? +document.getElementById('f-validity').value : null,
   };
-  try {
-    await api(id ? `/products/${id}` : '/products', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    closeModalForce();
-    toast(id ? 'Produto atualizado!' : 'Produto criado!');
-    renderProducts();
-  } catch(e) { toast(e.message, 'danger'); }
+  if (!body.name || !body.unit) { toast('Preencha Nome e Unidade', 'danger'); return; }
+  const list = dbGet('products');
+  if (id) {
+    const idx = list.findIndex(p => p.id === id);
+    if (idx >= 0) list[idx] = { ...list[idx], ...body, updatedAt: nowISO() };
+  } else {
+    list.push({ ...body, id: uid(), currentStock: 0, active: true, createdAt: nowISO(), updatedAt: nowISO() });
+  }
+  dbSet('products', list);
+  closeModalForce();
+  toast(id ? 'Produto atualizado!' : 'Produto criado!');
+  renderProducts();
+}
+
+function deleteProduct(id) {
+  if (!confirm('Desativar este produto?')) return;
+  const list = dbGet('products').map(p => p.id === id ? { ...p, active: false } : p);
+  dbSet('products', list);
+  toast('Produto desativado!');
+  renderProducts();
 }
 
 // ═══════════════════════════════════════
 // CUSTOMERS
 // ═══════════════════════════════════════
-async function renderCustomers(search = '') {
-  document.getElementById('topbar-actions').innerHTML =
-    `<button class="btn btn-sm btn-primary" onclick="openCustomerModal()">+ Novo Cliente</button>`;
-  try {
-    const res = await api(`/customers?limit=50&search=${encodeURIComponent(search)}`);
-    const rows = (res.data||[]).map(c => `<tr>
-      <td><strong>${c.name}</strong></td>
-      <td><span class="badge badge-gray">${c.type}</span></td>
-      <td>${c.cpf||c.cnpj||'—'}</td>
-      <td>${c.phone}</td>
-      <td>${c.city||'—'}</td>
-      <td>${R(c.creditLimit)}</td>
-      <td class="td-actions">
-        <button class="btn btn-sm btn-ghost" onclick="openCustomerModal(${JSON.stringify(JSON.stringify(c))})">Editar</button>
-      </td>
-    </tr>`).join('');
-
-    setContent(tableWrap(
-      `<input class="search-input" placeholder="Buscar cliente..." value="${search}" onkeyup="if(event.key==='Enter')renderCustomers(this.value)">`,
-      `<th>Nome</th><th>Tipo</th><th>CPF/CNPJ</th><th>Telefone</th><th>Cidade</th><th>Limite Crédito</th><th></th>`,
-      rows || `<tr><td colspan="7"><div class="empty"><div class="empty-icon">👥</div><div class="empty-text">Nenhum cliente encontrado</div></div></td></tr>`,
-      res.pagination?.total || 0
-    ));
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+function renderCustomers(search = '') {
+  document.getElementById('topbar-actions').innerHTML = `<button class="btn btn-sm btn-primary" onclick="openCustomerModal()">+ Novo Cliente</button>`;
+  const all = dbGet('customers').filter(c => c.active !== false);
+  const filtered = search ? all.filter(c => c.name.toLowerCase().includes(search.toLowerCase())) : all;
+  const rows = filtered.map(c => `<tr>
+    <td><strong>${c.name}</strong></td>
+    <td><span class="badge badge-gray">${c.type||'PF'}</span></td>
+    <td>${c.cpf||c.cnpj||'—'}</td>
+    <td>${c.phone||'—'}</td>
+    <td>${c.city||'—'}</td>
+    <td>${R(c.creditLimit)}</td>
+    <td class="td-actions">
+      <button class="btn btn-sm btn-ghost" onclick='openCustomerModal(${JSON.stringify(JSON.stringify(c))})'>Editar</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteCustomer('${c.id}')">×</button>
+    </td>
+  </tr>`).join('');
+  setContent(tableWrap(
+    `<input class="search-input" placeholder="Buscar cliente..." value="${search}" onkeyup="if(event.key==='Enter')renderCustomers(this.value)">`,
+    `<th>Nome</th><th>Tipo</th><th>CPF/CNPJ</th><th>Telefone</th><th>Cidade</th><th>Limite Crédito</th><th></th>`,
+    rows || `<tr><td colspan="7"><div class="empty"><div class="empty-icon">👥</div><div class="empty-text">Nenhum cliente</div></div></td></tr>`,
+    filtered.length
+  ));
 }
 
 function openCustomerModal(jsonStr) {
@@ -841,19 +602,18 @@ function openCustomerModal(jsonStr) {
   openModal(c ? 'Editar Cliente' : 'Novo Cliente', `
     <div class="form-grid">
       <div class="field full"><label>Nome *</label><input id="f-name" value="${c?.name||''}" placeholder="Nome completo"/></div>
-      <div class="field">
-        <label>Tipo</label>
-        <select id="f-type" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font-body)">
-          <option value="PF" ${c?.type==='PF'?'selected':''}>Pessoa Física</option>
+      <div class="field"><label>Tipo</label>
+        <select id="f-type" style="${selectStyle()}">
+          <option value="PF" ${c?.type==='PF'||!c?'selected':''}>Pessoa Física</option>
           <option value="PJ" ${c?.type==='PJ'?'selected':''}>Pessoa Jurídica</option>
         </select>
       </div>
       <div class="field"><label>CPF / CNPJ</label><input id="f-doc" value="${c?.cpf||c?.cnpj||''}" placeholder="000.000.000-00"/></div>
-      <div class="field"><label>Telefone *</label><input id="f-phone" value="${c?.phone||''}" placeholder="(11) 99999-9999"/></div>
+      <div class="field"><label>Telefone</label><input id="f-phone" value="${c?.phone||''}" placeholder="(11) 99999-9999"/></div>
       <div class="field"><label>WhatsApp</label><input id="f-whats" value="${c?.whatsapp||''}"/></div>
       <div class="field"><label>E-mail</label><input id="f-email" type="email" value="${c?.email||''}"/></div>
       <div class="field"><label>Cidade</label><input id="f-city" value="${c?.city||''}"/></div>
-      <div class="field"><label>Estado</label><input id="f-state" value="${c?.state||''}" placeholder="SP"/></div>
+      <div class="field"><label>Estado</label><input id="f-state" value="${c?.state||''}" placeholder="MG"/></div>
       <div class="field"><label>Limite de Crédito</label><input id="f-credit" type="number" step="0.01" value="${c?.creditLimit||0}"/></div>
     </div>
     <div class="form-actions">
@@ -862,55 +622,65 @@ function openCustomerModal(jsonStr) {
     </div>`);
 }
 
-async function saveCustomer(id) {
+function saveCustomer(id) {
   const type = document.getElementById('f-type').value;
   const doc  = document.getElementById('f-doc').value;
   const body = {
     name: document.getElementById('f-name').value,
     type,
     phone: document.getElementById('f-phone').value,
-    whatsapp: document.getElementById('f-whats').value || undefined,
-    email: document.getElementById('f-email').value || undefined,
-    city: document.getElementById('f-city').value || undefined,
-    state: document.getElementById('f-state').value || undefined,
+    whatsapp: document.getElementById('f-whats').value||'',
+    email: document.getElementById('f-email').value||'',
+    city: document.getElementById('f-city').value||'',
+    state: document.getElementById('f-state').value||'',
     creditLimit: +document.getElementById('f-credit').value,
-    ...(doc ? (type === 'PJ' ? { cnpj: doc } : { cpf: doc }) : {}),
+    ...(doc ? (type==='PJ' ? {cnpj:doc} : {cpf:doc}) : {}),
   };
-  try {
-    await api(id ? `/customers/${id}` : '/customers', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    closeModalForce();
-    toast(id ? 'Cliente atualizado!' : 'Cliente criado!');
-    renderCustomers();
-  } catch(e) { toast(e.message, 'danger'); }
+  if (!body.name) { toast('Informe o nome', 'danger'); return; }
+  const list = dbGet('customers');
+  if (id) {
+    const idx = list.findIndex(c => c.id === id);
+    if (idx >= 0) list[idx] = { ...list[idx], ...body, updatedAt: nowISO() };
+  } else {
+    list.push({ ...body, id: uid(), active: true, createdAt: nowISO(), updatedAt: nowISO() });
+  }
+  dbSet('customers', list);
+  closeModalForce();
+  toast(id ? 'Cliente atualizado!' : 'Cliente criado!');
+  renderCustomers();
+}
+
+function deleteCustomer(id) {
+  if (!confirm('Desativar este cliente?')) return;
+  dbSet('customers', dbGet('customers').map(c => c.id===id ? {...c,active:false} : c));
+  toast('Cliente desativado!'); renderCustomers();
 }
 
 // ═══════════════════════════════════════
 // SUPPLIERS
 // ═══════════════════════════════════════
-async function renderSuppliers(search = '') {
-  document.getElementById('topbar-actions').innerHTML =
-    `<button class="btn btn-sm btn-primary" onclick="openSupplierModal()">+ Novo Fornecedor</button>`;
-  try {
-    const res = await api(`/suppliers?limit=50&search=${encodeURIComponent(search)}`);
-    const rows = (res.data||[]).map(s => `<tr>
-      <td><strong>${s.name}</strong></td>
-      <td>${s.tradeName||'—'}</td>
-      <td>${s.cnpj||'—'}</td>
-      <td>${s.phone}</td>
-      <td>${s.city||'—'}</td>
-      <td>${s.category||'—'}</td>
-      <td class="td-actions">
-        <button class="btn btn-sm btn-ghost" onclick="openSupplierModal(${JSON.stringify(JSON.stringify(s))})">Editar</button>
-      </td>
-    </tr>`).join('');
-
-    setContent(tableWrap(
-      `<input class="search-input" placeholder="Buscar fornecedor..." value="${search}" onkeyup="if(event.key==='Enter')renderSuppliers(this.value)">`,
-      `<th>Nome</th><th>Fantasia</th><th>CNPJ</th><th>Telefone</th><th>Cidade</th><th>Categoria</th><th></th>`,
-      rows || `<tr><td colspan="7"><div class="empty"><div class="empty-icon">🏭</div><div class="empty-text">Nenhum fornecedor encontrado</div></div></td></tr>`,
-      res.pagination?.total || 0
-    ));
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+function renderSuppliers(search = '') {
+  document.getElementById('topbar-actions').innerHTML = `<button class="btn btn-sm btn-primary" onclick="openSupplierModal()">+ Novo Fornecedor</button>`;
+  const all = dbGet('suppliers').filter(s => s.active !== false);
+  const filtered = search ? all.filter(s => s.name.toLowerCase().includes(search.toLowerCase())) : all;
+  const rows = filtered.map(s => `<tr>
+    <td><strong>${s.name}</strong></td>
+    <td>${s.tradeName||'—'}</td>
+    <td>${s.cnpj||'—'}</td>
+    <td>${s.phone||'—'}</td>
+    <td>${s.city||'—'}</td>
+    <td>${s.category||'—'}</td>
+    <td class="td-actions">
+      <button class="btn btn-sm btn-ghost" onclick='openSupplierModal(${JSON.stringify(JSON.stringify(s))})'>Editar</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteSupplier('${s.id}')">×</button>
+    </td>
+  </tr>`).join('');
+  setContent(tableWrap(
+    `<input class="search-input" placeholder="Buscar fornecedor..." value="${search}" onkeyup="if(event.key==='Enter')renderSuppliers(this.value)">`,
+    `<th>Nome</th><th>Fantasia</th><th>CNPJ</th><th>Telefone</th><th>Cidade</th><th>Categoria</th><th></th>`,
+    rows || `<tr><td colspan="7"><div class="empty"><div class="empty-icon">🏭</div><div class="empty-text">Nenhum fornecedor</div></div></td></tr>`,
+    filtered.length
+  ));
 }
 
 function openSupplierModal(jsonStr) {
@@ -919,12 +689,12 @@ function openSupplierModal(jsonStr) {
     <div class="form-grid">
       <div class="field full"><label>Nome *</label><input id="f-name" value="${s?.name||''}" placeholder="Razão Social"/></div>
       <div class="field"><label>Nome Fantasia</label><input id="f-trade" value="${s?.tradeName||''}"/></div>
-      <div class="field"><label>CNPJ</label><input id="f-cnpj" value="${s?.cnpj||''}" placeholder="00.000.000/0001-00"/></div>
-      <div class="field"><label>Telefone *</label><input id="f-phone" value="${s?.phone||''}" placeholder="(11) 99999-9999"/></div>
+      <div class="field"><label>CNPJ</label><input id="f-cnpj" value="${s?.cnpj||''}"/></div>
+      <div class="field"><label>Telefone</label><input id="f-phone" value="${s?.phone||''}"/></div>
       <div class="field"><label>E-mail</label><input id="f-email" type="email" value="${s?.email||''}"/></div>
-      <div class="field"><label>Categoria</label><input id="f-cat" value="${s?.category||''}" placeholder="Distribuidor, Produtor..."/></div>
+      <div class="field"><label>Categoria</label><input id="f-cat" value="${s?.category||''}" placeholder="Distribuidor..."/></div>
       <div class="field"><label>Cidade</label><input id="f-city" value="${s?.city||''}"/></div>
-      <div class="field"><label>Estado</label><input id="f-state" value="${s?.state||''}" placeholder="SP"/></div>
+      <div class="field"><label>Estado</label><input id="f-state" value="${s?.state||''}" placeholder="MG"/></div>
     </div>
     <div class="form-actions">
       <button class="btn btn-ghost" onclick="closeModalForce()">Cancelar</button>
@@ -932,92 +702,90 @@ function openSupplierModal(jsonStr) {
     </div>`);
 }
 
-async function saveSupplier(id) {
+function saveSupplier(id) {
   const body = {
     name: document.getElementById('f-name').value,
-    tradeName: document.getElementById('f-trade').value || undefined,
-    cnpj: document.getElementById('f-cnpj').value || undefined,
-    phone: document.getElementById('f-phone').value,
-    email: document.getElementById('f-email').value || undefined,
-    category: document.getElementById('f-cat').value || undefined,
-    city: document.getElementById('f-city').value || undefined,
-    state: document.getElementById('f-state').value || undefined,
+    tradeName: document.getElementById('f-trade').value||'',
+    cnpj: document.getElementById('f-cnpj').value||'',
+    phone: document.getElementById('f-phone').value||'',
+    email: document.getElementById('f-email').value||'',
+    category: document.getElementById('f-cat').value||'',
+    city: document.getElementById('f-city').value||'',
+    state: document.getElementById('f-state').value||'',
   };
-  try {
-    await api(id ? `/suppliers/${id}` : '/suppliers', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    closeModalForce();
-    toast(id ? 'Fornecedor atualizado!' : 'Fornecedor criado!');
-    renderSuppliers();
-  } catch(e) { toast(e.message, 'danger'); }
+  if (!body.name) { toast('Informe o nome', 'danger'); return; }
+  const list = dbGet('suppliers');
+  if (id) {
+    const idx = list.findIndex(s => s.id===id);
+    if (idx>=0) list[idx] = {...list[idx],...body,updatedAt:nowISO()};
+  } else {
+    list.push({...body,id:uid(),active:true,createdAt:nowISO(),updatedAt:nowISO()});
+  }
+  dbSet('suppliers', list);
+  closeModalForce();
+  toast(id ? 'Fornecedor atualizado!' : 'Fornecedor criado!');
+  renderSuppliers();
+}
+
+function deleteSupplier(id) {
+  if (!confirm('Desativar este fornecedor?')) return;
+  dbSet('suppliers', dbGet('suppliers').map(s => s.id===id ? {...s,active:false} : s));
+  toast('Fornecedor desativado!'); renderSuppliers();
 }
 
 // ═══════════════════════════════════════
 // STOCK
 // ═══════════════════════════════════════
-async function renderStock() {
+function renderStock() {
   document.getElementById('topbar-actions').innerHTML =
     `<button class="btn btn-sm btn-primary" onclick="openStockModal('ENTRY')">+ Entrada</button>
-     <button class="btn btn-sm btn-ghost" onclick="openStockModal('EXIT')" style="margin-left:8px">- Saída</button>`;
-  try {
-    const [report, movements] = await Promise.all([
-      api('/stock/report'),
-      api('/stock/movements?limit=30'),
-    ]);
-    const s = report.summary || {};
-    setContent(`
-      <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
-        <div class="kpi"><div class="kpi-label">Total produtos</div><div class="kpi-val">${s.totalProducts||0}</div></div>
-        <div class="kpi" style="--accent-kpi:var(--warn)"><div class="kpi-label">Estoque baixo</div><div class="kpi-val">${s.lowStock||0}</div></div>
-        <div class="kpi" style="--accent-kpi:var(--danger)"><div class="kpi-label">Zerados</div><div class="kpi-val">${s.outOfStock||0}</div></div>
-        <div class="kpi" style="--accent-kpi:var(--success)"><div class="kpi-label">Valor total</div><div class="kpi-val" style="font-size:20px">${R(s.totalStockValue)}</div></div>
-      </div>
-      <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:12px">Últimas Movimentações</div>
-      ${tableWrap('', '<th>Data</th><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Motivo</th><th>Usuário</th>',
-        (movements.data||[]).map(m => `<tr>
-          <td>${fmt(m.createdAt)}</td>
-          <td>${m.product?.name||'—'}</td>
-          <td>${badge(m.type)}</td>
-          <td>${Number(m.quantity).toFixed(2)} ${m.product?.unit||''}</td>
-          <td>${m.reason||'—'}</td>
-          <td>${m.user?.name||'—'}</td>
-        </tr>`).join('') || '<tr><td colspan="6"><div class="empty"><div class="empty-text">Nenhuma movimentação</div></div></td></tr>',
-        movements.pagination?.total || 0)}`);
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+     <button class="btn btn-sm btn-ghost" style="margin-left:8px" onclick="openStockModal('EXIT')">− Saída</button>`;
+  const products = dbGet('products').filter(p=>p.active!==false);
+  const movements = dbGet('stockMovements');
+  const totalValue = products.reduce((a,p) => a + ((p.currentStock||0)*(p.costPrice||0)), 0);
+  const lowStock = products.filter(p=>(p.currentStock||0)<=(p.minStock||0) && (p.currentStock||0)>0).length;
+  const outOfStock = products.filter(p=>(p.currentStock||0)<=0).length;
+  const recent = [...movements].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,30);
+  setContent(`
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+      <div class="kpi"><div class="kpi-label">Total produtos</div><div class="kpi-val">${products.length}</div></div>
+      <div class="kpi" style="--accent-kpi:var(--warn)"><div class="kpi-label">Estoque baixo</div><div class="kpi-val">${lowStock}</div></div>
+      <div class="kpi" style="--accent-kpi:var(--danger)"><div class="kpi-label">Zerados</div><div class="kpi-val">${outOfStock}</div></div>
+      <div class="kpi" style="--accent-kpi:var(--success)"><div class="kpi-label">Valor total</div><div class="kpi-val" style="font-size:20px">${R(totalValue)}</div></div>
+    </div>
+    <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:12px">Últimas Movimentações</div>
+    ${tableWrap('','<th>Data</th><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Motivo</th><th>Usuário</th>',
+      recent.map(m=>`<tr>
+        <td>${fmt(m.createdAt)}</td>
+        <td>${m.productName||'—'}</td>
+        <td>${badge(m.type)}</td>
+        <td>${Number(m.quantity).toFixed(2)} ${m.productUnit||''}</td>
+        <td>${m.reason||'—'}</td>
+        <td>${m.userName||'—'}</td>
+      </tr>`).join('') || '<tr><td colspan="6"><div class="empty"><div class="empty-text">Nenhuma movimentação</div></div></td></tr>',
+      recent.length)}`);
 }
 
-async function openStockModal(direction) {
-  let products = [];
-  try { const r = await api('/products?limit=200'); products = r.data || []; } catch {}
-  openModal(direction === 'ENTRY' ? 'Entrada de Estoque' : 'Saída de Estoque', `
+function openStockModal(direction) {
+  const products = dbGet('products').filter(p=>p.active!==false);
+  openModal(direction==='ENTRY'?'Entrada de Estoque':'Saída de Estoque',`
     <div class="form-grid">
-      <div class="field full">
-        <label>Produto *</label>
-        <select id="f-product" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font-body)">
+      <div class="field full"><label>Produto *</label>
+        <select id="f-product" style="${selectStyle()}">
           <option value="">Selecione...</option>
-          ${products.map(p => `<option value="${p.id}">${p.name} (${p.currentStock} ${p.unit})</option>`).join('')}
+          ${products.map(p=>`<option value="${p.id}">${p.name} (${(p.currentStock||0).toFixed(1)} ${p.unit})</option>`).join('')}
         </select>
       </div>
-      <div class="field">
-        <label>Quantidade *</label>
-        <input id="f-qty" type="number" step="0.01" min="0.01" placeholder="0.00"/>
-      </div>
-      ${direction === 'ENTRY' ? `
-      <div class="field">
-        <label>Custo unitário</label>
-        <input id="f-cost" type="number" step="0.01" placeholder="0.00"/>
-      </div>` : `
-      <div class="field">
-        <label>Tipo</label>
-        <select id="f-movtype" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font-body)">
-          <option value="EXIT">Saída</option>
-          <option value="LOSS">Perda/Quebra</option>
-          <option value="ADJUSTMENT">Ajuste</option>
-        </select>
-      </div>`}
-      <div class="field full">
-        <label>Motivo</label>
-        <input id="f-reason" placeholder="Opcional"/>
-      </div>
+      <div class="field"><label>Quantidade *</label><input id="f-qty" type="number" step="0.01" min="0.01" placeholder="0.00"/></div>
+      ${direction==='ENTRY'?`<div class="field"><label>Custo unitário</label><input id="f-ucost" type="number" step="0.01" placeholder="0.00"/></div>`
+        :`<div class="field"><label>Tipo</label>
+          <select id="f-movtype" style="${selectStyle()}">
+            <option value="EXIT">Saída</option>
+            <option value="LOSS">Perda/Quebra</option>
+            <option value="ADJUSTMENT">Ajuste</option>
+          </select>
+        </div>`}
+      <div class="field full"><label>Motivo</label><input id="f-reason" placeholder="Opcional"/></div>
     </div>
     <div class="form-actions">
       <button class="btn btn-ghost" onclick="closeModalForce()">Cancelar</button>
@@ -1025,248 +793,531 @@ async function openStockModal(direction) {
     </div>`);
 }
 
-async function saveStock(direction) {
+function saveStock(direction) {
   const productId = document.getElementById('f-product').value;
   const quantity  = +document.getElementById('f-qty').value;
   if (!productId || !quantity) { toast('Preencha produto e quantidade', 'danger'); return; }
-  const body = { productId, quantity, reason: document.getElementById('f-reason').value || undefined };
-  if (direction === 'ENTRY') body.unitCost = +document.getElementById('f-cost')?.value || undefined;
-  else body.type = document.getElementById('f-movtype')?.value;
-  try {
-    await api(direction === 'ENTRY' ? '/stock/entry' : '/stock/exit', { method: 'POST', body: JSON.stringify(body) });
-    closeModalForce();
-    toast('Movimentação registrada!');
-    renderStock();
-  } catch(e) { toast(e.message, 'danger'); }
+  const products = dbGet('products');
+  const idx = products.findIndex(p=>p.id===productId);
+  if (idx<0) { toast('Produto não encontrado', 'danger'); return; }
+  const p = products[idx];
+  if (direction==='EXIT' || direction==='LOSS') {
+    if ((p.currentStock||0) < quantity) { toast('Estoque insuficiente!', 'danger'); return; }
+    products[idx].currentStock = (p.currentStock||0) - quantity;
+  } else {
+    products[idx].currentStock = (p.currentStock||0) + quantity;
+    const uc = +document.getElementById('f-ucost')?.value;
+    if (uc > 0) products[idx].costPrice = uc;
+  }
+  dbSet('products', products);
+  const movType = direction==='ENTRY' ? 'ENTRY' : (document.getElementById('f-movtype')?.value || 'EXIT');
+  const movements = dbGet('stockMovements');
+  movements.push({ id:uid(), productId, productName:p.name, productUnit:p.unit, type:movType, quantity, reason:document.getElementById('f-reason').value||'', userName:USER?.name||'—', createdAt:nowISO() });
+  dbSet('stockMovements', movements);
+  closeModalForce();
+  toast('Movimentação registrada!');
+  renderStock();
 }
 
 // ═══════════════════════════════════════
 // RECIPES
 // ═══════════════════════════════════════
-async function renderRecipes() {
-  document.getElementById('topbar-actions').innerHTML = '';
-  try {
-    const res = await api('/recipes?limit=50');
-    const rows = (res.data||[]).map(r => `<tr>
-      <td><strong>${r.name}</strong></td>
-      <td>${r.finishedProduct?.name||'—'}</td>
-      <td>${r.yield} ${r.yieldUnit}</td>
-      <td>${r._count?.ingredients||0} ingredientes</td>
-      <td>${r.prepTime ? r.prepTime + ' min' : '—'}</td>
-      <td class="td-actions">
-        <button class="btn btn-sm btn-ghost" onclick="viewRecipe('${r.id}')">Ver detalhes</button>
-      </td>
-    </tr>`).join('');
-
-    setContent(tableWrap('', '<th>Nome</th><th>Produto Final</th><th>Rendimento</th><th>Ingredientes</th><th>Preparo</th><th></th>',
-      rows || '<tr><td colspan="6"><div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Nenhuma receita encontrada</div></div></td></tr>',
-      res.pagination?.total || 0));
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+function renderRecipes() {
+  document.getElementById('topbar-actions').innerHTML = `<button class="btn btn-sm btn-primary" onclick="openRecipeModal()">+ Nova Receita</button>`;
+  const all = dbGet('recipes').filter(r=>r.active!==false);
+  const rows = all.map(r=>`<tr>
+    <td><strong>${r.name}</strong></td>
+    <td>${r.finishedProductName||'—'}</td>
+    <td>${r.yield} ${r.yieldUnit}</td>
+    <td>${(r.ingredients||[]).length} ingredientes</td>
+    <td>${r.prepTime ? r.prepTime+' min' : '—'}</td>
+    <td class="td-actions">
+      <button class="btn btn-sm btn-ghost" onclick="viewRecipe('${r.id}')">Ver detalhes</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteRecipe('${r.id}')">×</button>
+    </td>
+  </tr>`).join('');
+  setContent(tableWrap('','<th>Nome</th><th>Produto Final</th><th>Rendimento</th><th>Ingredientes</th><th>Preparo</th><th></th>',
+    rows||'<tr><td colspan="6"><div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Nenhuma receita</div></div></td></tr>',
+    all.length));
 }
 
-async function viewRecipe(id) {
-  try {
-    const r = await api(`/recipes/${id}`);
-    openModal(r.name, `
-      <div style="margin-bottom:14px">
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
-          <div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Rendimento</div><strong>${r.yield} ${r.yieldUnit}</strong></div>
-          <div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Custo total</div><strong>${R(r.totalCost)}</strong></div>
-          <div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Custo/unidade</div><strong>${R(r.costPerUnit)}</strong></div>
-        </div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em">Ingredientes</div>
-        ${(r.ingredients||[]).map(i => `
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
-            <span>${i.product?.name||'—'}</span>
-            <span style="color:var(--muted)">${i.quantity} ${i.unit}</span>
-          </div>`).join('')}
+function viewRecipe(id) {
+  const r = dbGet('recipes').find(x=>x.id===id);
+  if (!r) return;
+  const products = dbGet('products');
+  const totalCost = (r.ingredients||[]).reduce((a,i)=>{ const p=products.find(x=>x.id===i.productId); return a+(p?p.costPrice*i.quantity:0); },0);
+  const costPerUnit = r.yield>0 ? totalCost/r.yield : 0;
+  openModal(r.name,`
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Rendimento</div><strong>${r.yield} ${r.yieldUnit}</strong></div>
+      <div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Custo total</div><strong>${R(totalCost)}</strong></div>
+      <div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Custo/unidade</div><strong>${R(costPerUnit)}</strong></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em">Ingredientes</div>
+    ${(r.ingredients||[]).map(i=>{ const p=products.find(x=>x.id===i.productId); return `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span>${p?.name||i.productName||'—'}</span>
+        <span style="color:var(--muted)">${i.quantity} ${i.unit||p?.unit||''}</span>
+      </div>`; }).join('')}
+    <div class="form-actions"><button class="btn btn-ghost" onclick="closeModalForce()">Fechar</button></div>`);
+}
+
+function openRecipeModal() {
+  const products = dbGet('products').filter(p=>p.active!==false);
+  openModal('Nova Receita',`
+    <div class="form-grid">
+      <div class="field full"><label>Nome da Receita *</label><input id="f-rname" placeholder="Ex: Bolo de Chocolate"/></div>
+      <div class="field full"><label>Produto Final</label>
+        <select id="f-rprod" style="${selectStyle()}">
+          <option value="">Selecione (opcional)...</option>
+          ${products.filter(p=>p.type==='FINISHED_PRODUCT').map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
+        </select>
       </div>
-      <div class="form-actions">
-        <button class="btn btn-ghost" onclick="closeModalForce()">Fechar</button>
-      </div>`);
-  } catch(e) { toast(e.message, 'danger'); }
+      <div class="field"><label>Rendimento *</label><input id="f-yield" type="number" step="0.01" min="0.01" placeholder="10"/></div>
+      <div class="field"><label>Unidade Rendimento</label><input id="f-yunit" value="un" placeholder="un, kg, L..."/></div>
+      <div class="field"><label>Tempo Preparo (min)</label><input id="f-prep" type="number" placeholder="60"/></div>
+    </div>
+    <div style="margin-top:16px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Ingredientes</div>
+    <div id="ingr-list"></div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="addIngredientRow()">+ Ingrediente</button>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModalForce()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveRecipe()">Salvar</button>
+    </div>`);
+  addIngredientRow();
+}
+
+function addIngredientRow() {
+  const products = dbGet('products').filter(p=>p.active!==false);
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;gap:8px;margin-bottom:8px;align-items:center';
+  div.innerHTML = `
+    <select class="ingr-prod" style="${selectStyle()};flex:2">
+      <option value="">Produto...</option>
+      ${products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
+    </select>
+    <input class="ingr-qty" type="number" step="0.01" min="0.01" placeholder="Qtd" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:11px 10px;width:80px;outline:none">
+    <input class="ingr-unit" placeholder="Un" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:11px 10px;width:60px;outline:none">
+    <button onclick="this.parentElement.remove()" style="background:rgba(255,82,82,.15);border:1px solid rgba(255,82,82,.25);color:var(--danger);border-radius:6px;padding:8px 10px;cursor:pointer">×</button>`;
+  document.getElementById('ingr-list').appendChild(div);
+}
+
+function saveRecipe() {
+  const name = document.getElementById('f-rname').value;
+  const prodId = document.getElementById('f-rprod').value;
+  const yld = +document.getElementById('f-yield').value;
+  const yunit = document.getElementById('f-yunit').value||'un';
+  if (!name || !yld) { toast('Informe nome e rendimento','danger'); return; }
+  const products = dbGet('products');
+  const finishedProd = products.find(p=>p.id===prodId);
+  const rows = document.querySelectorAll('#ingr-list > div');
+  const ingredients = [];
+  rows.forEach(row => {
+    const pid = row.querySelector('.ingr-prod').value;
+    const qty = +row.querySelector('.ingr-qty').value;
+    const unit = row.querySelector('.ingr-unit').value;
+    if (pid && qty) {
+      const pp = products.find(x=>x.id===pid);
+      ingredients.push({ productId:pid, productName:pp?.name||'', quantity:qty, unit:unit||pp?.unit||'' });
+    }
+  });
+  const list = dbGet('recipes');
+  list.push({ id:uid(), name, finishedProductId:prodId||null, finishedProductName:finishedProd?.name||'', yield:yld, yieldUnit:yunit, prepTime:+document.getElementById('f-prep').value||null, ingredients, active:true, createdAt:nowISO() });
+  dbSet('recipes', list);
+  closeModalForce();
+  toast('Receita criada!');
+  renderRecipes();
+}
+
+function deleteRecipe(id) {
+  if (!confirm('Excluir esta receita?')) return;
+  dbSet('recipes', dbGet('recipes').map(r=>r.id===id?{...r,active:false}:r));
+  toast('Receita excluída!'); renderRecipes();
 }
 
 // ═══════════════════════════════════════
 // PRODUCTIONS
 // ═══════════════════════════════════════
-async function renderProductions() {
-  document.getElementById('topbar-actions').innerHTML = '';
-  try {
-    const res = await api('/productions?limit=50');
-    const rows = (res.data||[]).map(p => `<tr>
-      <td>${p.recipe?.name||'—'}</td>
-      <td>${p.recipe?.finishedProduct?.name||'—'}</td>
-      <td>${p.quantity} ${p.unit}</td>
-      <td>${badge(p.status)}</td>
-      <td>${fmt(p.plannedDate)}</td>
-      <td>${p.user?.name||'—'}</td>
-      <td class="td-actions">
-        ${p.status==='PLANNED' ? `<button class="btn btn-sm btn-success" onclick="actionProduction('${p.id}','start')">▶ Iniciar</button>` : ''}
-        ${p.status==='IN_PROGRESS' ? `<button class="btn btn-sm btn-primary" onclick="actionProduction('${p.id}','finish')">✓ Finalizar</button>` : ''}
-        ${['PLANNED','IN_PROGRESS'].includes(p.status) ? `<button class="btn btn-sm btn-danger" onclick="actionProduction('${p.id}','cancel')">Cancelar</button>` : ''}
-      </td>
-    </tr>`).join('');
-
-    setContent(tableWrap('', '<th>Receita</th><th>Produto Final</th><th>Quantidade</th><th>Status</th><th>Data Plan.</th><th>Responsável</th><th></th>',
-      rows || '<tr><td colspan="7"><div class="empty"><div class="empty-icon">⚙️</div><div class="empty-text">Nenhuma produção encontrada</div></div></td></tr>',
-      res.pagination?.total || 0));
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+function renderProductions() {
+  document.getElementById('topbar-actions').innerHTML = `<button class="btn btn-sm btn-primary" onclick="openProductionModal()">+ Nova Produção</button>`;
+  const all = dbGet('productions');
+  const rows = [...all].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(p=>`<tr>
+    <td>${p.recipeName||'—'}</td>
+    <td>${p.finishedProductName||'—'}</td>
+    <td>${p.quantity} ${p.unit||''}</td>
+    <td>${badge(p.status)}</td>
+    <td>${fmt(p.plannedDate)}</td>
+    <td>${p.userName||'—'}</td>
+    <td class="td-actions">
+      ${p.status==='PLANNED'?`<button class="btn btn-sm btn-success" onclick="actionProduction('${p.id}','start')">▶ Iniciar</button>`:''}
+      ${p.status==='IN_PROGRESS'?`<button class="btn btn-sm btn-primary" onclick="actionProduction('${p.id}','finish')">✓ Finalizar</button>`:''}
+      ${['PLANNED','IN_PROGRESS'].includes(p.status)?`<button class="btn btn-sm btn-danger" onclick="actionProduction('${p.id}','cancel')">Cancelar</button>`:''}
+    </td>
+  </tr>`).join('');
+  setContent(tableWrap('','<th>Receita</th><th>Produto Final</th><th>Quantidade</th><th>Status</th><th>Data Plan.</th><th>Responsável</th><th></th>',
+    rows||'<tr><td colspan="7"><div class="empty"><div class="empty-icon">⚙️</div><div class="empty-text">Nenhuma produção</div></div></td></tr>',
+    all.length));
 }
 
-async function actionProduction(id, action) {
-  if (!confirm(`Confirma ${action==='start'?'iniciar':action==='finish'?'finalizar':'cancelar'} esta produção?`)) return;
-  try {
-    await api(`/productions/${id}/${action}`, { method: 'PATCH', body: JSON.stringify({}) });
-    toast('Produção atualizada!');
-    renderProductions();
-  } catch(e) { toast(e.message, 'danger'); }
+function openProductionModal() {
+  const recipes = dbGet('recipes').filter(r=>r.active!==false);
+  openModal('Nova Ordem de Produção',`
+    <div class="form-grid">
+      <div class="field full"><label>Receita *</label>
+        <select id="f-recipe" style="${selectStyle()}">
+          <option value="">Selecione...</option>
+          ${recipes.map(r=>`<option value="${r.id}">${r.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>Quantidade *</label><input id="f-qty" type="number" step="0.01" min="0.01" placeholder="1"/></div>
+      <div class="field"><label>Data Planejada</label><input id="f-date" type="date"/></div>
+      <div class="field full"><label>Observações</label><input id="f-notes" placeholder="Opcional"/></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModalForce()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveProduction()">Criar</button>
+    </div>`);
+}
+
+function saveProduction() {
+  const recipeId = document.getElementById('f-recipe').value;
+  const qty = +document.getElementById('f-qty').value;
+  if (!recipeId || !qty) { toast('Selecione a receita e informe quantidade','danger'); return; }
+  const recipe = dbGet('recipes').find(r=>r.id===recipeId);
+  const list = dbGet('productions');
+  list.push({ id:uid(), recipeId, recipeName:recipe?.name||'', finishedProductName:recipe?.finishedProductName||'', quantity:qty, unit:recipe?.yieldUnit||'un', plannedDate:document.getElementById('f-date').value||nowISO(), notes:document.getElementById('f-notes').value||'', status:'PLANNED', userName:USER?.name||'—', createdAt:nowISO() });
+  dbSet('productions', list);
+  closeModalForce();
+  toast('Ordem de produção criada!');
+  renderProductions();
+}
+
+function actionProduction(id, action) {
+  const labels = {start:'iniciar',finish:'finalizar',cancel:'cancelar'};
+  if (!confirm(`Confirma ${labels[action]} esta produção?`)) return;
+  const list = dbGet('productions');
+  const idx = list.findIndex(p=>p.id===id);
+  if (idx<0) return;
+  const statusMap = {start:'IN_PROGRESS',finish:'FINISHED',cancel:'CANCELLED'};
+  list[idx].status = statusMap[action];
+  list[idx].updatedAt = nowISO();
+  dbSet('productions', list);
+  toast('Produção atualizada!');
+  renderProductions();
 }
 
 // ═══════════════════════════════════════
 // PURCHASES
 // ═══════════════════════════════════════
-async function renderPurchases() {
-  document.getElementById('topbar-actions').innerHTML = '';
-  try {
-    const res = await api('/purchases?limit=50');
-    const rows = (res.data||[]).map(p => `<tr>
-      <td><strong>${p.number}</strong></td>
-      <td>${p.supplier?.name||'—'}</td>
-      <td>${badge(p.status)}</td>
-      <td>${R(p.finalTotal)}</td>
-      <td>${fmt(p.orderDate)}</td>
-      <td>${fmt(p.expectedDate)}</td>
-      <td class="td-actions">
-        ${p.status==='PENDING'?`<button class="btn btn-sm btn-success" onclick="approvePurchase('${p.id}')">Aprovar</button>`:''}
-        ${p.status==='APPROVED'?`<button class="btn btn-sm btn-primary" onclick="receivePurchase('${p.id}')">Receber</button>`:''}
-      </td>
-    </tr>`).join('');
-
-    setContent(tableWrap('', '<th>Número</th><th>Fornecedor</th><th>Status</th><th>Total</th><th>Emissão</th><th>Previsão</th><th></th>',
-      rows || '<tr><td colspan="7"><div class="empty"><div class="empty-icon">🛒</div><div class="empty-text">Nenhuma compra encontrada</div></div></td></tr>',
-      res.pagination?.total || 0));
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+function renderPurchases() {
+  document.getElementById('topbar-actions').innerHTML = `<button class="btn btn-sm btn-primary" onclick="openPurchaseModal()">+ Nova Compra</button>`;
+  const all = dbGet('purchases');
+  let num = all.length;
+  const rows = [...all].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(p=>`<tr>
+    <td><strong>${p.number}</strong></td>
+    <td>${p.supplierName||'—'}</td>
+    <td>${badge(p.status)}</td>
+    <td>${R(p.finalTotal)}</td>
+    <td>${fmt(p.createdAt)}</td>
+    <td>${fmt(p.expectedDate)}</td>
+    <td class="td-actions">
+      ${p.status==='PENDING'?`<button class="btn btn-sm btn-success" onclick="actionPurchase('${p.id}','approve')">Aprovar</button>`:''}
+      ${p.status==='APPROVED'?`<button class="btn btn-sm btn-primary" onclick="actionPurchase('${p.id}','receive')">Receber</button>`:''}
+      ${['PENDING','APPROVED'].includes(p.status)?`<button class="btn btn-sm btn-danger" onclick="actionPurchase('${p.id}','cancel')">×</button>`:''}
+    </td>
+  </tr>`).join('');
+  setContent(tableWrap('','<th>Número</th><th>Fornecedor</th><th>Status</th><th>Total</th><th>Emissão</th><th>Previsão</th><th></th>',
+    rows||'<tr><td colspan="7"><div class="empty"><div class="empty-icon">🛒</div><div class="empty-text">Nenhuma compra</div></div></td></tr>',
+    all.length));
 }
 
-async function approvePurchase(id) {
-  try {
-    await api(`/purchases/${id}/approve`, { method: 'PATCH', body: '{}' });
-    toast('Pedido aprovado!'); renderPurchases();
-  } catch(e) { toast(e.message, 'danger'); }
+function openPurchaseModal() {
+  const suppliers = dbGet('suppliers').filter(s=>s.active!==false);
+  const products  = dbGet('products').filter(p=>p.active!==false);
+  openModal('Novo Pedido de Compra',`
+    <div class="form-grid">
+      <div class="field full"><label>Fornecedor *</label>
+        <select id="f-supplier" style="${selectStyle()}">
+          <option value="">Selecione...</option>
+          ${suppliers.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>Previsão Entrega</label><input id="f-date" type="date"/></div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Itens</div>
+    <div id="items-list"></div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="addPurchaseItem()">+ Item</button>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModalForce()">Cancelar</button>
+      <button class="btn btn-primary" onclick="savePurchase()">Criar Pedido</button>
+    </div>`);
+  addPurchaseItem();
 }
-async function receivePurchase(id) {
-  if (!confirm('Registrar recebimento completo deste pedido?')) return;
-  try {
-    const order = await api(`/purchases/${id}`);
-    const items = (order.items||[]).map(i => ({ itemId: i.id, receivedQty: i.quantity }));
-    await api(`/purchases/${id}/receive`, { method: 'PATCH', body: JSON.stringify({ items }) });
-    toast('Recebimento registrado!'); renderPurchases();
-  } catch(e) { toast(e.message, 'danger'); }
+
+function addPurchaseItem() {
+  const products = dbGet('products').filter(p=>p.active!==false);
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;gap:8px;margin-bottom:8px;align-items:center';
+  div.innerHTML = `
+    <select class="item-prod" style="${selectStyle()};flex:2" onchange="fillItemCost(this)">
+      <option value="">Produto...</option>
+      ${products.map(p=>`<option value="${p.id}" data-cost="${p.costPrice||0}">${p.name}</option>`).join('')}
+    </select>
+    <input class="item-qty" type="number" step="0.01" min="0.01" placeholder="Qtd" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:11px 10px;width:80px;outline:none">
+    <input class="item-cost" type="number" step="0.01" placeholder="Custo" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:11px 10px;width:90px;outline:none">
+    <button onclick="this.parentElement.remove()" style="background:rgba(255,82,82,.15);border:1px solid rgba(255,82,82,.25);color:var(--danger);border-radius:6px;padding:8px 10px;cursor:pointer">×</button>`;
+  document.getElementById('items-list').appendChild(div);
+}
+
+function fillItemCost(sel) {
+  const opt = sel.options[sel.selectedIndex];
+  const costInput = sel.parentElement.querySelector('.item-cost');
+  if (costInput && opt.dataset.cost) costInput.value = opt.dataset.cost;
+}
+
+function savePurchase() {
+  const supplierId = document.getElementById('f-supplier').value;
+  if (!supplierId) { toast('Selecione o fornecedor','danger'); return; }
+  const supplier = dbGet('suppliers').find(s=>s.id===supplierId);
+  const products = dbGet('products');
+  const rows = document.querySelectorAll('#items-list > div');
+  const items = [];
+  rows.forEach(row=>{
+    const pid = row.querySelector('.item-prod').value;
+    const qty = +row.querySelector('.item-qty').value;
+    const cost = +row.querySelector('.item-cost').value;
+    if (pid && qty) { const p=products.find(x=>x.id===pid); items.push({productId:pid,productName:p?.name||'',quantity:qty,unitCost:cost,total:qty*cost}); }
+  });
+  if (!items.length) { toast('Adicione pelo menos um item','danger'); return; }
+  const finalTotal = items.reduce((a,i)=>a+i.total,0);
+  const list = dbGet('purchases');
+  const number = 'PC-' + String(list.length+1).padStart(4,'0');
+  list.push({ id:uid(), number, supplierId, supplierName:supplier?.name||'', items, finalTotal, expectedDate:document.getElementById('f-date').value||'', status:'PENDING', userName:USER?.name||'—', createdAt:nowISO() });
+  dbSet('purchases', list);
+  closeModalForce();
+  toast('Pedido de compra criado!');
+  renderPurchases();
+}
+
+function actionPurchase(id, action) {
+  const list = dbGet('purchases');
+  const idx = list.findIndex(p=>p.id===id);
+  if (idx<0) return;
+  if (action==='cancel' && !confirm('Cancelar este pedido?')) return;
+  if (action==='receive') {
+    if (!confirm('Registrar recebimento? O estoque será atualizado.')) return;
+    const products = dbGet('products');
+    const movements = dbGet('stockMovements');
+    (list[idx].items||[]).forEach(item=>{
+      const pidx = products.findIndex(p=>p.id===item.productId);
+      if (pidx>=0) {
+        products[pidx].currentStock = (products[pidx].currentStock||0) + item.quantity;
+        if (item.unitCost>0) products[pidx].costPrice = item.unitCost;
+      }
+      movements.push({ id:uid(), productId:item.productId, productName:item.productName, productUnit:'', type:'ENTRY', quantity:item.quantity, reason:`Compra ${list[idx].number}`, userName:USER?.name||'—', createdAt:nowISO() });
+    });
+    dbSet('products', products);
+    dbSet('stockMovements', movements);
+    // Generate payable
+    const payables = dbGet('payables');
+    payables.push({ id:uid(), description:`Compra ${list[idx].number} - ${list[idx].supplierName}`, amount:list[idx].finalTotal, dueDate:list[idx].expectedDate||nowISO(), status:'PENDING', type:'PURCHASE', createdAt:nowISO() });
+    dbSet('payables', payables);
+  }
+  const statusMap = {approve:'APPROVED',receive:'RECEIVED',cancel:'CANCELLED'};
+  list[idx].status = statusMap[action];
+  list[idx].updatedAt = nowISO();
+  dbSet('purchases', list);
+  toast('Pedido atualizado!');
+  renderPurchases();
 }
 
 // ═══════════════════════════════════════
 // SALES
 // ═══════════════════════════════════════
-async function renderSales() {
-  document.getElementById('topbar-actions').innerHTML = '';
-  try {
-    const res = await api('/sales?limit=50');
-    const rows = (res.data||[]).map(s => `<tr>
-      <td><strong>${s.number}</strong></td>
-      <td>${s.customer?.name||'—'}</td>
-      <td>${badge(s.status)}</td>
-      <td>${R(s.finalTotal)}</td>
-      <td>${fmt(s.orderDate)}</td>
-      <td>${fmt(s.deliveryDate)}</td>
-      <td>${s.user?.name||'—'}</td>
-      <td class="td-actions">
-        ${s.status==='PENDING'?`<button class="btn btn-sm btn-success" onclick="actionSale('${s.id}','confirm')">Confirmar</button>`:''}
-        ${s.status==='CONFIRMED'?`<button class="btn btn-sm btn-primary" onclick="actionSale('${s.id}','in-production')">Produção</button>`:''}
-        ${s.status==='IN_PRODUCTION'?`<button class="btn btn-sm btn-primary" onclick="actionSale('${s.id}','ready')">Pronto</button>`:''}
-        ${s.status==='READY'?`<button class="btn btn-sm btn-success" onclick="actionSale('${s.id}','deliver')">Entregar</button>`:''}
-        ${['PENDING','CONFIRMED','IN_PRODUCTION','READY'].includes(s.status)?`<button class="btn btn-sm btn-danger" onclick="actionSale('${s.id}','cancel')">×</button>`:''}
-      </td>
-    </tr>`).join('');
-
-    setContent(tableWrap('', '<th>Número</th><th>Cliente</th><th>Status</th><th>Total</th><th>Emissão</th><th>Entrega</th><th>Operador</th><th></th>',
-      rows || '<tr><td colspan="8"><div class="empty"><div class="empty-icon">💸</div><div class="empty-text">Nenhum pedido de venda encontrado</div></div></td></tr>',
-      res.pagination?.total || 0));
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+function renderSales() {
+  document.getElementById('topbar-actions').innerHTML = `<button class="btn btn-sm btn-primary" onclick="openSaleModal()">+ Novo Pedido</button>`;
+  const all = dbGet('sales');
+  const rows = [...all].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(s=>`<tr>
+    <td><strong>${s.number}</strong></td>
+    <td>${s.customerName||'—'}</td>
+    <td>${badge(s.status)}</td>
+    <td>${R(s.finalTotal)}</td>
+    <td>${fmt(s.createdAt)}</td>
+    <td>${fmt(s.deliveryDate)}</td>
+    <td>${s.userName||'—'}</td>
+    <td class="td-actions">
+      ${s.status==='PENDING'?`<button class="btn btn-sm btn-success" onclick="actionSale('${s.id}','confirm')">Confirmar</button>`:''}
+      ${s.status==='CONFIRMED'?`<button class="btn btn-sm btn-primary" onclick="actionSale('${s.id}','in-production')">Produção</button>`:''}
+      ${s.status==='IN_PRODUCTION'?`<button class="btn btn-sm btn-primary" onclick="actionSale('${s.id}','ready')">Pronto</button>`:''}
+      ${s.status==='READY'?`<button class="btn btn-sm btn-success" onclick="actionSale('${s.id}','deliver')">Entregar</button>`:''}
+      ${['PENDING','CONFIRMED','IN_PRODUCTION','READY'].includes(s.status)?`<button class="btn btn-sm btn-danger" onclick="actionSale('${s.id}','cancel')">×</button>`:''}
+    </td>
+  </tr>`).join('');
+  setContent(tableWrap('','<th>Número</th><th>Cliente</th><th>Status</th><th>Total</th><th>Emissão</th><th>Entrega</th><th>Operador</th><th></th>',
+    rows||'<tr><td colspan="8"><div class="empty"><div class="empty-icon">💸</div><div class="empty-text">Nenhum pedido</div></div></td></tr>',
+    all.length));
 }
 
-async function actionSale(id, action) {
-  const labels = { confirm:'confirmar', 'in-production':'mover para produção', ready:'marcar como pronto', deliver:'entregar', cancel:'cancelar' };
+function openSaleModal() {
+  const customers = dbGet('customers').filter(c=>c.active!==false);
+  const products  = dbGet('products').filter(p=>p.active!==false);
+  openModal('Novo Pedido de Venda',`
+    <div class="form-grid">
+      <div class="field full"><label>Cliente *</label>
+        <select id="f-customer" style="${selectStyle()}">
+          <option value="">Selecione...</option>
+          ${customers.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>Data de Entrega</label><input id="f-date" type="date"/></div>
+      <div class="field"><label>Desconto (R$)</label><input id="f-discount" type="number" step="0.01" value="0"/></div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Itens</div>
+    <div id="items-list"></div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="addSaleItem()">+ Item</button>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModalForce()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveSale()">Criar Pedido</button>
+    </div>`);
+  addSaleItem();
+}
+
+function addSaleItem() {
+  const products = dbGet('products').filter(p=>p.active!==false);
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;gap:8px;margin-bottom:8px;align-items:center';
+  div.innerHTML = `
+    <select class="item-prod" style="${selectStyle()};flex:2" onchange="fillSalePrice(this)">
+      <option value="">Produto...</option>
+      ${products.map(p=>`<option value="${p.id}" data-price="${p.salePrice||0}">${p.name}</option>`).join('')}
+    </select>
+    <input class="item-qty" type="number" step="0.01" min="0.01" placeholder="Qtd" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:11px 10px;width:80px;outline:none">
+    <input class="item-price" type="number" step="0.01" placeholder="Preço" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:11px 10px;width:90px;outline:none">
+    <button onclick="this.parentElement.remove()" style="background:rgba(255,82,82,.15);border:1px solid rgba(255,82,82,.25);color:var(--danger);border-radius:6px;padding:8px 10px;cursor:pointer">×</button>`;
+  document.getElementById('items-list').appendChild(div);
+}
+
+function fillSalePrice(sel) {
+  const opt = sel.options[sel.selectedIndex];
+  const priceInput = sel.parentElement.querySelector('.item-price');
+  if (priceInput && opt.dataset.price) priceInput.value = opt.dataset.price;
+}
+
+function saveSale() {
+  const customerId = document.getElementById('f-customer').value;
+  if (!customerId) { toast('Selecione o cliente','danger'); return; }
+  const customer = dbGet('customers').find(c=>c.id===customerId);
+  const products = dbGet('products');
+  const rows = document.querySelectorAll('#items-list > div');
+  const items = [];
+  rows.forEach(row=>{
+    const pid = row.querySelector('.item-prod').value;
+    const qty = +row.querySelector('.item-qty').value;
+    const price = +row.querySelector('.item-price').value;
+    if (pid && qty) { const p=products.find(x=>x.id===pid); items.push({productId:pid,productName:p?.name||'',quantity:qty,unitPrice:price,total:qty*price}); }
+  });
+  if (!items.length) { toast('Adicione pelo menos um item','danger'); return; }
+  const subtotal = items.reduce((a,i)=>a+i.total,0);
+  const discount = +document.getElementById('f-discount').value||0;
+  const finalTotal = subtotal - discount;
+  const list = dbGet('sales');
+  const number = 'PV-' + String(list.length+1).padStart(4,'0');
+  list.push({ id:uid(), number, customerId, customerName:customer?.name||'', items, subtotal, discount, finalTotal, deliveryDate:document.getElementById('f-date').value||'', status:'PENDING', userName:USER?.name||'—', createdAt:nowISO() });
+  dbSet('sales', list);
+  closeModalForce();
+  toast('Pedido de venda criado!');
+  renderSales();
+}
+
+function actionSale(id, action) {
+  const labels = {confirm:'confirmar','in-production':'mover para produção',ready:'marcar como pronto',deliver:'entregar',cancel:'cancelar'};
   if (!confirm(`Confirma ${labels[action]} este pedido?`)) return;
-  try {
-    await api(`/sales/${id}/${action}`, { method: 'PATCH', body: '{}' });
-    toast('Pedido atualizado!'); renderSales();
-  } catch(e) { toast(e.message, 'danger'); }
+  const list = dbGet('sales');
+  const idx = list.findIndex(s=>s.id===id);
+  if (idx<0) return;
+  const statusMap = {confirm:'CONFIRMED','in-production':'IN_PRODUCTION',ready:'READY',deliver:'DELIVERED',cancel:'CANCELLED'};
+  list[idx].status = statusMap[action];
+  list[idx].updatedAt = nowISO();
+  if (action==='deliver') {
+    // Generate receivable
+    const receivables = dbGet('receivables');
+    receivables.push({ id:uid(), description:`Venda ${list[idx].number} - ${list[idx].customerName}`, amount:list[idx].finalTotal, dueDate:nowISO(), status:'PENDING', type:'SALE', createdAt:nowISO() });
+    dbSet('receivables', receivables);
+  }
+  dbSet('sales', list);
+  toast('Pedido atualizado!');
+  renderSales();
 }
 
 // ═══════════════════════════════════════
 // FINANCIAL
 // ═══════════════════════════════════════
-async function renderFinancial() {
+function renderFinancial() {
   document.getElementById('topbar-actions').innerHTML =
     `<button class="btn btn-sm btn-primary" onclick="openPayableModal()">+ A Pagar</button>
-     <button class="btn btn-sm btn-ghost" onclick="openReceivableModal()" style="margin-left:8px">+ A Receber</button>`;
-  try {
-    const now = new Date();
-    const [cashflow, payables, receivables] = await Promise.all([
-      api(`/financial/cashflow?month=${now.getMonth()+1}&year=${now.getFullYear()}`),
-      api('/financial/payables?limit=30'),
-      api('/financial/receivables?limit=30'),
-    ]);
-    const cf = cashflow.summary || {};
-    setContent(`
-      <div class="fin-row">
-        <div class="fin-card"><div class="fin-card-title">Receitas do mês</div><div class="fin-card-val" style="color:var(--success)">${R(cf.totalReceivables)}</div></div>
-        <div class="fin-card"><div class="fin-card-title">Despesas do mês</div><div class="fin-card-val" style="color:var(--danger)">${R(cf.totalPayables)}</div></div>
-        <div class="fin-card"><div class="fin-card-title">Saldo previsto</div><div class="fin-card-val" style="color:${cf.balance>=0?'var(--success)':'var(--danger)'}">${R(cf.balance)}</div></div>
-        <div class="fin-card"><div class="fin-card-title">Saldo realizado</div><div class="fin-card-val" style="color:${cf.realBalance>=0?'var(--success)':'var(--danger)'}">${R(cf.realBalance)}</div></div>
-      </div>
+     <button class="btn btn-sm btn-ghost" style="margin-left:8px" onclick="openReceivableModal()">+ A Receber</button>`;
+  const now = new Date();
+  const m = now.getMonth(); const y = now.getFullYear();
+  const payables    = dbGet('payables');
+  const receivables = dbGet('receivables');
+  const monthPay = payables.filter(p=>{ const d=new Date(p.dueDate); return d.getMonth()===m && d.getFullYear()===y; });
+  const monthRec = receivables.filter(r=>{ const d=new Date(r.dueDate); return d.getMonth()===m && d.getFullYear()===y; });
+  const totalRec = monthRec.reduce((a,r)=>a+r.amount,0);
+  const totalPay = monthPay.reduce((a,p)=>a+p.amount,0);
+  const paidRec  = monthRec.filter(r=>r.status==='PAID').reduce((a,r)=>a+r.amount,0);
+  const paidPay  = monthPay.filter(p=>p.status==='PAID').reduce((a,p)=>a+p.amount,0);
+  const balance  = totalRec - totalPay;
+  const realBalance = paidRec - paidPay;
 
-      <div class="cards-row" style="align-items:start">
-        <div>
-          <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:12px">Contas a Pagar</div>
-          ${tableWrap('','<th>Descrição</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th>',
-            (payables.data||[]).map(p => `<tr>
-              <td>${p.description}</td>
-              <td>${fmt(p.dueDate)}</td>
-              <td>${R(p.amount)}</td>
-              <td>${badge(p.status)}</td>
-              <td>${p.status!=='PAID'?`<button class="btn btn-sm btn-success" onclick="payBill('payable','${p.id}',${p.amount})">Pagar</button>`:''}</td>
-            </tr>`).join('') || '<tr><td colspan="5"><div class="empty"><div class="empty-text">Nenhuma conta</div></div></td></tr>',
-            payables.pagination?.total || 0)}
-        </div>
-        <div>
-          <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:12px">Contas a Receber</div>
-          ${tableWrap('','<th>Descrição</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th>',
-            (receivables.data||[]).map(r => `<tr>
-              <td>${r.description}</td>
-              <td>${fmt(r.dueDate)}</td>
-              <td>${R(r.amount)}</td>
-              <td>${badge(r.status)}</td>
-              <td>${r.status!=='PAID'?`<button class="btn btn-sm btn-success" onclick="payBill('receivable','${r.id}',${r.amount})">Receber</button>`:''}</td>
-            </tr>`).join('') || '<tr><td colspan="5"><div class="empty"><div class="empty-text">Nenhuma conta</div></div></td></tr>',
-            receivables.pagination?.total || 0)}
-        </div>
-      </div>`);
-  } catch(e) { setContent(`<div class="alert alert-danger">${e.message}</div>`); }
+  setContent(`
+    <div class="fin-row">
+      <div class="fin-card"><div class="fin-card-title">Receitas do mês</div><div class="fin-card-val" style="color:var(--success)">${R(totalRec)}</div></div>
+      <div class="fin-card"><div class="fin-card-title">Despesas do mês</div><div class="fin-card-val" style="color:var(--danger)">${R(totalPay)}</div></div>
+      <div class="fin-card"><div class="fin-card-title">Saldo previsto</div><div class="fin-card-val" style="color:${balance>=0?'var(--success)':'var(--danger)'}">${R(balance)}</div></div>
+      <div class="fin-card"><div class="fin-card-title">Saldo realizado</div><div class="fin-card-val" style="color:${realBalance>=0?'var(--success)':'var(--danger)'}">${R(realBalance)}</div></div>
+    </div>
+    <div class="cards-row" style="align-items:start">
+      <div>
+        <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:12px">Contas a Pagar</div>
+        ${tableWrap('','<th>Descrição</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th>',
+          payables.map(p=>`<tr>
+            <td>${p.description}</td>
+            <td>${fmt(p.dueDate)}</td>
+            <td>${R(p.amount)}</td>
+            <td>${badge(p.status==='PAID'?'PAID': new Date(p.dueDate)<now?'OVERDUE':'PENDING')}</td>
+            <td>${p.status!=='PAID'?`<button class="btn btn-sm btn-success" onclick="payBill('payable','${p.id}')">Pagar</button>`:''}</td>
+          </tr>`).join('')||'<tr><td colspan="5"><div class="empty"><div class="empty-text">Nenhuma conta</div></div></td></tr>',
+          payables.length)}
+      </div>
+      <div>
+        <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:12px">Contas a Receber</div>
+        ${tableWrap('','<th>Descrição</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th>',
+          receivables.map(r=>`<tr>
+            <td>${r.description}</td>
+            <td>${fmt(r.dueDate)}</td>
+            <td>${R(r.amount)}</td>
+            <td>${badge(r.status==='PAID'?'PAID': new Date(r.dueDate)<now?'OVERDUE':'PENDING')}</td>
+            <td>${r.status!=='PAID'?`<button class="btn btn-sm btn-success" onclick="payBill('receivable','${r.id}')">Receber</button>`:''}</td>
+          </tr>`).join('')||'<tr><td colspan="5"><div class="empty"><div class="empty-text">Nenhuma conta</div></div></td></tr>',
+          receivables.length)}
+      </div>
+    </div>`);
 }
 
-async function payBill(type, id, amount) {
-  const field = type === 'payable' ? 'paidAmount' : 'receivedAmount';
-  const endpoint = type === 'payable' ? `/financial/payables/${id}/pay` : `/financial/receivables/${id}/receive`;
-  try {
-    await api(endpoint, { method: 'PATCH', body: JSON.stringify({ [field]: amount }) });
-    toast('Pagamento registrado!'); renderFinancial();
-  } catch(e) { toast(e.message, 'danger'); }
+function payBill(type, id) {
+  const key = type==='payable'?'payables':'receivables';
+  const list = dbGet(key);
+  const idx = list.findIndex(x=>x.id===id);
+  if (idx<0) return;
+  list[idx].status = 'PAID';
+  list[idx].paidAt = nowISO();
+  dbSet(key, list);
+  toast('Pagamento registrado!');
+  renderFinancial();
 }
 
 function openPayableModal() {
-  openModal('Nova Conta a Pagar', `
+  openModal('Nova Conta a Pagar',`
     <div class="form-grid">
       <div class="field full"><label>Descrição *</label><input id="f-desc" placeholder="Ex: Aluguel, Fornecedor..."/></div>
       <div class="field"><label>Valor *</label><input id="f-amount" type="number" step="0.01" min="0.01"/></div>
@@ -1280,7 +1331,7 @@ function openPayableModal() {
 }
 
 function openReceivableModal() {
-  openModal('Nova Conta a Receber', `
+  openModal('Nova Conta a Receber',`
     <div class="form-grid">
       <div class="field full"><label>Descrição *</label><input id="f-desc" placeholder="Ex: Venda, Serviço..."/></div>
       <div class="field"><label>Valor *</label><input id="f-amount" type="number" step="0.01" min="0.01"/></div>
@@ -1292,20 +1343,18 @@ function openReceivableModal() {
     </div>`);
 }
 
-async function saveBill(type) {
-  const body = {
-    description: document.getElementById('f-desc').value,
-    amount: +document.getElementById('f-amount').value,
-    dueDate: new Date(document.getElementById('f-due').value).toISOString(),
-    category: document.getElementById('f-cat')?.value || undefined,
-  };
-  const endpoint = type === 'payable' ? '/financial/payables' : '/financial/receivables';
-  try {
-    await api(endpoint, { method: 'POST', body: JSON.stringify(body) });
-    closeModalForce();
-    toast('Conta lançada!');
-    renderFinancial();
-  } catch(e) { toast(e.message, 'danger'); }
+function saveBill(type) {
+  const desc = document.getElementById('f-desc').value;
+  const amount = +document.getElementById('f-amount').value;
+  const due = document.getElementById('f-due').value;
+  if (!desc || !amount || !due) { toast('Preencha todos os campos obrigatórios','danger'); return; }
+  const key = type==='payable'?'payables':'receivables';
+  const list = dbGet(key);
+  list.push({ id:uid(), description:desc, amount, dueDate:new Date(due).toISOString(), category:document.getElementById('f-cat')?.value||'', status:'PENDING', createdAt:nowISO() });
+  dbSet(key, list);
+  closeModalForce();
+  toast('Conta lançada!');
+  renderFinancial();
 }
 </script>
 </body>
